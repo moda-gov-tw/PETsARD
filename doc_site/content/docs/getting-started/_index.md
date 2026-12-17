@@ -22,6 +22,12 @@ Our only public class is `Executor`, and users interact with PETsARD through YAM
 2. **Schema YAML**: One data table corresponds to one Schema configuration
 3. **Constraints YAML** (optional): One data table corresponds to one constraint configuration
 
+{{< callout type="info" >}}
+**Working directory**: the folder the command line (Command Prompt, PowerShell or a terminal) is in when you run the Python command, not the folder where PETsARD is installed. Relative paths of data files in a configuration are resolved from the working directory, and output files are saved there. For example, if you run `python run.py` in `C:\petsard-demo`, the working directory is `C:\petsard-demo`, and `filepath: data.csv` in the configuration refers to `C:\petsard-demo\data.csv`.
+
+Use `cd` to change to a folder, for example `cd C:\petsard-demo`. To show the current working directory, enter `cd` in the Windows Command Prompt, or `pwd` in PowerShell, macOS and Linux.
+{{< /callout >}}
+
 ## What is YAML?
 
 YAML (YAML Ain't Markup Language) is a human-readable data serialization format that PETsARD uses for experiment configuration.
@@ -57,7 +63,7 @@ The following scenarios use the extended features of this edition. Prepare the e
 5. **[Differential Privacy: Differentially Private Synthesizers for Tables and Text](../petsard-yaml/synthesizer-yaml/dp-synthesizers)**
 
   - When the synthetic data needs a differential privacy guarantee that covers the whole flow
-  - Synthesizes tables with DP Copula or the updated DP AdvGAN, and free text with the DP LLM text synthesizer on a local model; the synthetic text is evaluated with [Text Data Evaluation](../petsard-yaml/evaluator-yaml/text-evaluation)
+  - Synthesizes tables with DP Copula or DP AdvGAN, and free text with the DP LLM text synthesizer on a local model; the synthetic text is evaluated with [Text Data Evaluation](../petsard-yaml/evaluator-yaml/text-evaluation)
 
 6. **[Missing Data: Missing-Data Compensation with Median, KNN and MICE](missing-compensation)**
 

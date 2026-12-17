@@ -12,7 +12,7 @@ PETsARD提供三種差分隱私合成器，從讀入資料到輸出合成資料�
 | 合成器 | 資料類型 | 設定方式 |
 |---|---|---|
 | DP高斯耦合 | 表格(數值、類別) | `method: DPflow_Copula` |
-| 更新版DP AdvGAN | 表格(數值、類別) | `method: DPflow_AdvGAN` |
+| DP AdvGAN | 表格(數值、類別) | `method: DPflow_AdvGAN` |
 | DP LLM文字合成器 | 文字(可含短欄位，例如標籤) | `method: custom_method`，`module_path: petsard/synthesizer/DP_LLM_synthesizer.py`，`class_name: DP_LLM_synthesizer` |
 
 {{< callout type="info" >}}
@@ -20,7 +20,7 @@ PETsARD提供三種差分隱私合成器，從讀入資料到輸出合成資料�
 {{< /callout >}}
 
 {{< callout type="info" >}}
-初版方法(初版AdvGAN、初版LLM合成器)之合成輸出不具涵蓋完整流程之差分隱私保證，已移至[initial-methods分支](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods)(標籤`initial-methods-v1`)，僅供研究比較；本頁三種合成器為更新後方法。
+隱私保證限制：AdvGAN合成器(`method: AdvGAN`)與LLM文字合成器(`class_name: LLM_synthesizer`)之合成輸出不具涵蓋完整流程之差分隱私保證，已移至[initial-methods分支](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods)(標籤`initial-methods-v1`)，僅供研究比較；需差分隱私保證時，請使用本頁之三種差分隱私合成器。
 {{< /callout >}}
 
 ## 使用前須知
@@ -86,7 +86,7 @@ Reporter:
     output: dp_copula_adult-income
 ```
 
-完整範例：`demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml`(於專案根目錄執行)。
+完整範例：`demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml`(以原始碼根目錄為工作目錄執行)。
 
 | 參數 | 說明 |
 |---|---|
@@ -100,7 +100,7 @@ Reporter:
 | `two_stage` | 預設`false`；`true`時先以公開格線找出各欄範圍再細分，適合值域窄的欄位 |
 | `round_integers` | 預設`true`，宣告為整數的欄位輸出整數 |
 
-## 更新版DP AdvGAN(DPflow_AdvGAN)
+## DP AdvGAN(DPflow_AdvGAN)
 
 輸出為「DP種子＋生成器擾動」：種子由加噪直方圖與加噪copula產生，真實資料只經由以DP-SGD訓練的鑑別器影響生成器，取樣時不讀取任何真實資料。預算以$\mu^2$分配給直方圖、copula與DP-SGD，DP-SGD的噪音倍數依目標求解，帳目上的$\varepsilon$不會超過設定值，實際值寫在隱私報告。
 

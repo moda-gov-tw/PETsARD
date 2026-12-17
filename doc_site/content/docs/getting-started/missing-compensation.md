@@ -11,7 +11,9 @@ Fill the missing values of numeric feature columns with a strategy that is fitte
 This tutorial uses a small membership dataset of a retail chain, created by a script, so every step can be reproduced. The complete parameter reference is in [Missing-Data Compensation (Preprocessor YAML)]({{< ref "/docs/petsard-yaml/preprocessor-yaml/missing-compensation" >}}).
 
 {{< callout type="info" >}}
-Prepare the environment with [Extended Features Setup]({{< ref "/docs/installation/extended-features" >}}) first, and run the commands of this page in the activated virtual environment. All files of this tutorial are created in the working directory.
+Prepare the environment with [Extended Features Setup]({{< ref "/docs/installation/extended-features" >}}) first, and run the commands of this page in the activated virtual environment.
+
+**Working directory**: all files of this tutorial are kept in one folder, the folder the command line is in when you run the commands. This tutorial uses a new folder named `petsard-tutorial` as the working directory; the scripts and configurations you save in each step, and the data and result files they create, are all in this folder.
 {{< /callout >}}
 
 ## How It Works
@@ -22,7 +24,14 @@ Prepare the environment with [Extended Features Setup]({{< ref "/docs/installati
 
 ## Step 1: Prepare the Example Data
 
-Save the following script as `make_members.py`:
+Create the working directory and change to it; run all the following commands in this folder:
+
+```bash
+mkdir petsard-tutorial
+cd petsard-tutorial
+```
+
+Save the following script as `make_members.py` in the working directory:
 
 ```python
 import numpy as np
@@ -88,7 +97,7 @@ Both files have the same columns:
 
 ## Step 2: Write the YAML
 
-Save the following configuration as `missing-compensation.yaml`:
+Save the following configuration as `missing-compensation.yaml` in the working directory:
 
 ```yaml
 Loader:
@@ -146,7 +155,7 @@ Reporter:
 
 ## Step 3: Run
 
-Save the following script as `run_compensation.py`:
+Save the following script as `run_compensation.py` in the working directory:
 
 ```python
 from petsard import Executor
@@ -287,7 +296,7 @@ Every run writes the file name of Step 4. To keep the results of several methods
 
 ## Step 6: Synthesize the Compensated Data
 
-The compensated file is a regular CSV file, so it serves as the input of any PETsARD workflow. Save the following configuration as `synthesis.yaml`:
+The compensated file is a regular CSV file, so it serves as the input of any PETsARD workflow. Save the following configuration as `synthesis.yaml` in the working directory:
 
 ```yaml
 Loader:

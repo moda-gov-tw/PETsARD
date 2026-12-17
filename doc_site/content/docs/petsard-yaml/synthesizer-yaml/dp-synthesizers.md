@@ -12,7 +12,7 @@ PETsARD provides three differentially private synthesizers. The whole flow, from
 | Synthesizer | Data | Configuration |
 |---|---|---|
 | DP Gaussian copula | Tables (numeric, categorical) | `method: DPflow_Copula` |
-| Updated DP AdvGAN | Tables (numeric, categorical) | `method: DPflow_AdvGAN` |
+| DP AdvGAN | Tables (numeric, categorical) | `method: DPflow_AdvGAN` |
 | DP LLM text synthesizer | Text, optionally with short columns such as labels | `method: custom_method`, `module_path: petsard/synthesizer/DP_LLM_synthesizer.py`, `class_name: DP_LLM_synthesizer` |
 
 {{< callout type="info" >}}
@@ -20,7 +20,7 @@ PETsARD provides three differentially private synthesizers. The whole flow, from
 {{< /callout >}}
 
 {{< callout type="info" >}}
-The synthetic output of the initial methods (the initial AdvGAN and the initial LLM synthesizer) does not carry a differential privacy guarantee covering the whole flow, so they have moved to the [initial-methods branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`), kept for research comparison only; the three synthesizers on this page are the updated methods.
+Privacy guarantee limitation: the synthetic output of the AdvGAN synthesizer (`method: AdvGAN`) and the LLM text synthesizer (`class_name: LLM_synthesizer`) does not carry a differential privacy guarantee covering the whole flow, so they have moved to the [initial-methods branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`), kept for research comparison only; when a differential privacy guarantee is needed, use the three synthesizers on this page.
 {{< /callout >}}
 
 ## Before You Start
@@ -86,7 +86,7 @@ Reporter:
     output: dp_copula_adult-income
 ```
 
-Full example: `demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml` (run from the repository root).
+Full example: `demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml` (run with the source root as the working directory).
 
 | Parameter | Meaning |
 |---|---|
@@ -100,7 +100,7 @@ Full example: `demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yam
 | `two_stage` | Default `false`; `true` first locates each column's range on a public grid and then refines it, for columns with narrow ranges |
 | `round_integers` | Default `true`; columns declared as integers are written as integers |
 
-## Updated DP AdvGAN (DPflow_AdvGAN)
+## DP AdvGAN (DPflow_AdvGAN)
 
 The output is a DP seed plus a perturbation from the generator. The seeds come from noisy histograms and a noisy copula; the real data reaches the generator only through a discriminator trained with DP-SGD, and sampling never reads a real row. The budget is split in $\mu^2$ terms between histograms, copula and DP-SGD. The DP-SGD noise multiplier is solved so that the accounted $\varepsilon$ does not exceed the target; the privacy report gives the value reached.
 

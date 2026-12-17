@@ -89,7 +89,7 @@ Defines the result granularities returned by the evaluator:
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | **method** | `string` | Required | Fixed value: `custom_method` |
-| **module_path** | `string` | Required | Python file path (relative to project root) |
+| **module_path** | `string` | Required | Python file path (relative to the working directory) |
 | **class_name** | `string` | Required | Class name (must exist in specified file) |
 | **Other parameters** | `any` | Optional | Custom parameters passed to evaluator's `__init__` |
 

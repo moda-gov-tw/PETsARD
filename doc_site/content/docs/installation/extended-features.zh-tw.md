@@ -8,7 +8,7 @@ next: docs/installation
 
 適用於使用本版新增**擴充功能**的環境。
 
-本版為PETsARD新增四項功能：半結構化JSON資料讀取與輸出、合成文字之文字評測模組、提供Median、KNN、MICE三種方法的缺失資料補償模組，以及整個流程滿足差分隱私之合成器(DP Copula、更新版DP AdvGAN及DP LLM文字合成器)。本文件說明以可編輯模式自原始碼安裝PETsARD、安裝各項功能所需套件、設定LM Studio以於本機執行大型語言模型(LLM)推論、選擇合適的硬體規格，以及驗證安裝結果的方式。
+本版為PETsARD新增四項功能：半結構化JSON資料讀取與輸出、合成文字之文字評測模組、提供Median、KNN、MICE三種方法的缺失資料補償模組，以及整個流程滿足差分隱私之合成器(DP Copula、DP AdvGAN及DP LLM文字合成器)。本文件說明以可編輯模式自原始碼安裝PETsARD、安裝各項功能所需套件、設定LM Studio以於本機執行大型語言模型(LLM)推論、選擇合適的硬體規格，以及驗證安裝結果的方式。
 
 ## 各功能的需求
 
@@ -18,7 +18,7 @@ next: docs/installation
 | 文字評測模組 | Evaluator | 無(使用PETsARD內建評測器) | 無 |
 | 缺失資料補償 | Preprocessor | 無(使用scikit-learn) | 無 |
 | DP Copula | Synthesizer | 無(使用scipy) | 無 |
-| 更新版DP AdvGAN | Synthesizer | `opacus`、`dp-accounting`(隨套件群組`all`安裝，亦包含於`advgan`) | 無；偵測到CUDA GPU時自動使用 |
+| DP AdvGAN | Synthesizer | `opacus`、`dp-accounting`(隨套件群組`all`安裝，亦包含於`advgan`) | 無；偵測到CUDA GPU時自動使用 |
 | DP LLM文字合成器 | Synthesizer | sentence-transformers、faiss-cpu、tiktoken及LLM服務之SDK(套件群組`llm`) | [LM Studio](https://lmstudio.ai) |
 
 {{< callout type="info" >}}
@@ -47,7 +47,7 @@ git clone https://github.com/moda-gov-tw/PETsARD.git
 cd PETsARD
 ```
 
-未安裝Git時，可依[PyPI安裝](../pypi-install)方式2-b下載原始碼ZIP檔。含`pyproject.toml`的資料夾即**原始碼根目錄**，本文件指令除另有說明外，皆於原始碼根目錄執行。
+未安裝Git時，可依[PyPI安裝](../pypi-install)方式2-b下載原始碼ZIP檔。含`pyproject.toml`的資料夾即**原始碼根目錄**，本文件指令除另有說明外，皆於原始碼根目錄執行。執行指令時命令列所在的資料夾稱為**工作目錄**，依本文件操作時，工作目錄即為原始碼根目錄。
 
 ## 步驟3：建立虛擬環境
 
@@ -95,7 +95,7 @@ pip install -e ".[all,advgan,llm]"
 | 套件群組 | 安裝內容 |
 |---|---|
 | `all` | 完整相依套件：資料處理(numpy、pandas、pyyaml)、評測(anonymeter、sdmetrics、xgboost、scikit-learn)、合成(torch)、Jupyter及Excel讀寫 |
-| `advgan` | Opacus與dp-accounting，更新版DP AdvGAN(`DPflow_AdvGAN`)以其對鑑別器執行差分隱私隨機梯度下降(DP-SGD)並計算隱私帳目；`all`亦包含 |
+| `advgan` | Opacus與dp-accounting，DP AdvGAN(`DPflow_AdvGAN`)以其對鑑別器執行差分隱私隨機梯度下降(DP-SGD)並計算隱私帳目；`all`亦包含 |
 | `llm` | DP LLM文字合成器所需套件：sentence-transformers、transformers、faiss-cpu、tiktoken、tqdm，以及openai、anthropic、google-genai的SDK |
 
 版本範圍以`pyproject.toml`為準，例如`torch>=2.13.0,<3`。
@@ -104,7 +104,7 @@ pip install -e ".[all,advgan,llm]"
 
 ### 以GPU加速(選用)
 
-各項擴充功能皆可以CPU執行。更新版DP AdvGAN(`DPflow_AdvGAN`)於PyTorch偵測到CUDA GPU時，自動以GPU訓練。
+各項擴充功能皆可以CPU執行。DP AdvGAN(`DPflow_AdvGAN`)於PyTorch偵測到CUDA GPU時，自動以GPU訓練。
 
 Linux(x86_64)自PyPI安裝的PyTorch已含CUDA執行環境。Windows使用NVIDIA GPU時，於執行`pip install -e ".[all,advgan,llm]"`**之前**先安裝CUDA版PyTorch，依顯示卡驅動程式支援的CUDA版本，參考[PyTorch官方網站](https://pytorch.org/get-started/locally/)選擇提供PyTorch 2.13.0以上版本的套件索引，例如CUDA 12.6或CUDA 13.0：
 
@@ -215,7 +215,7 @@ docker run -it --rm -v "${PWD}:/workspace" -w /workspace ghcr.io/moda-gov-tw/pet
 | 功能 | 中央處理器(CPU) | 系統記憶體(RAM) | 圖形處理器(GPU) | 其他需求 |
 |---|---|---|---|---|
 | JSON讀取與輸出、預設合成器及評測 | 一般CPU即可 | 依資料筆數與欄位數而定 | 不需要 | 無 |
-| 更新版DP AdvGAN(PyTorch、Opacus) | CPU即可運算 | 依資料筆數與欄位數而定 | 選用；偵測到CUDA GPU時自動使用 | 訓練時間隨資料筆數與`epochs`增加 |
+| DP AdvGAN(PyTorch、Opacus) | CPU即可運算 | 依資料筆數與欄位數而定 | 選用；偵測到CUDA GPU時自動使用 | 訓練時間隨資料筆數與`epochs`增加 |
 | DP LLM文字合成器(以LM Studio於本機推論) | 4核心以上 | 16GB以上；未配置GPU時建議32GB以上 | 建議顯示記憶體(VRAM)16GB以上；需較長上下文、大批次或較高推論吞吐量時，建議24GB以上；亦可僅以CPU推論 | 可用磁碟空間15GB以上(`openai/gpt-oss-20b`約12.11GB)；模型上下文長度至少32,768 tokens；句向量計算與FAISS最近鄰搜尋可於CPU執行 |
 | 缺失資料補償(scikit-learn) | 以CPU運算；MICE的隨機森林使用全部核心 | 依資料筆數與特徵數而定 | 不需要 | 無 |
 
@@ -237,7 +237,7 @@ python -c "import petsard; print(petsard.__file__)"
 python -c "from petsard import Executor; from petsard.loader.loader_pandas import LoaderPandasJson; from petsard.synthesizer.DPflow_Copula import DPflowCopulaSynthesizer; from petsard.synthesizer.DPflow_AdvGAN import DPflowAdvGANSynthesizer; from petsard.evaluator.text_evaluator import TextEvaluator; print('OK')"
 ```
 
-**3. 確認更新版DP AdvGAN與DP LLM文字合成器相依套件**
+**3. 確認DP AdvGAN與DP LLM文字合成器相依套件**
 
 ```bash
 python -c "import opacus, dp_accounting, sentence_transformers, faiss, tiktoken, openai, anthropic, google.genai; print('OK')"

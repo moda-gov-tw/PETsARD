@@ -32,7 +32,7 @@ This edition extends PETsARD from structured tables to semi-structured and unstr
 {{< card link="petsard-yaml/loader-yaml/json-format" title="JSON Input and Output" icon="code" subtitle="Load JSON records with the Loader, and save the synthetic data and evaluation reports as JSON with the Reporter." >}}
 {{< card link="petsard-yaml/evaluator-yaml/text-evaluation" title="Text Data Evaluation" icon="chat-alt-2" subtitle="Parse synthetic free text into typed columns and evaluate it with the standard PETsARD evaluators." >}}
 {{< card link="getting-started/missing-compensation" title="Missing-Data Compensation" icon="puzzle" subtitle="Fill missing feature values with Median, KNN or MICE, fitted on public or external data." >}}
-{{< card link="petsard-yaml/synthesizer-yaml/dp-synthesizers" title="Differentially Private Synthesizers" icon="shield-check" subtitle="Generate synthetic data with DP Copula, the updated DP AdvGAN or the DP LLM text synthesizer; the whole flow is differentially private and a privacy report is written." >}}
+{{< card link="petsard-yaml/synthesizer-yaml/dp-synthesizers" title="Differentially Private Synthesizers" icon="shield-check" subtitle="Generate synthetic data with DP Copula, DP AdvGAN or the DP LLM text synthesizer; the whole flow is differentially private and a privacy report is written." >}}
 {{< /cards >}}
 
 | Feature | Module | How to enable |
@@ -45,7 +45,7 @@ This edition extends PETsARD from structured tables to semi-structured and unstr
 To prepare the environment for these features, follow [Extended Features Setup](installation/extended-features).
 
 {{< callout type="info" >}}
-The synthetic output of the initial methods (the initial AdvGAN and the initial LLM synthesizer) does not carry a differential privacy guarantee covering the whole flow, so they have moved to the [initial-methods branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`), kept for research comparison and for reproducing results produced with them. The main branch provides the updated methods, whose whole flow is differentially private; see [Differentially Private Synthesizers](petsard-yaml/synthesizer-yaml/dp-synthesizers).
+Privacy guarantee limitation: the synthetic output of the AdvGAN synthesizer (`method: AdvGAN`) and the LLM text synthesizer (`class_name: LLM_synthesizer`) does not carry a differential privacy guarantee covering the whole flow, so they have moved to the [initial-methods branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`), kept for research comparison and for reproducing results produced with them. The differentially private synthesizers on the main branch are differentially private over the whole flow, from reading the data to writing the synthetic data; see [Differentially Private Synthesizers](petsard-yaml/synthesizer-yaml/dp-synthesizers).
 {{< /callout >}}
 
 ## User Guide

@@ -8,7 +8,7 @@ next: docs/installation
 
 For environments that use the **extended features** added in this edition.
 
-This edition adds four features to PETsARD: semi-structured JSON input and output, a text evaluator for synthetic free text, a missing-data compensation module offering Median, KNN and MICE, and synthesizers that are differentially private over the whole flow (DP Copula, the updated DP AdvGAN and the DP LLM text synthesizer). This page explains how to install PETsARD from the source code in editable mode, add the packages these features use, set up LM Studio for local large language model (LLM) inference, choose suitable hardware, and verify the installation.
+This edition adds four features to PETsARD: semi-structured JSON input and output, a text evaluator for synthetic free text, a missing-data compensation module offering Median, KNN and MICE, and synthesizers that are differentially private over the whole flow (DP Copula, DP AdvGAN and the DP LLM text synthesizer). This page explains how to install PETsARD from the source code in editable mode, add the packages these features use, set up LM Studio for local large language model (LLM) inference, choose suitable hardware, and verify the installation.
 
 ## Feature Requirements
 
@@ -18,7 +18,7 @@ This edition adds four features to PETsARD: semi-structured JSON input and outpu
 | Text evaluator | Evaluator | None (uses the built-in PETsARD evaluators) | None |
 | Missing-data compensation | Preprocessor | None (uses scikit-learn) | None |
 | DP Copula | Synthesizer | None (uses scipy) | None |
-| Updated DP AdvGAN | Synthesizer | `opacus`, `dp-accounting` (installed with the `all` extra; also in extra `advgan`) | None; a CUDA GPU is used automatically when available |
+| DP AdvGAN | Synthesizer | `opacus`, `dp-accounting` (installed with the `all` extra; also in extra `advgan`) | None; a CUDA GPU is used automatically when available |
 | DP LLM text synthesizer | Synthesizer | sentence-transformers, faiss-cpu, tiktoken and the LLM SDKs (extra `llm`) | [LM Studio](https://lmstudio.ai) |
 
 {{< callout type="info" >}}
@@ -47,7 +47,7 @@ git clone https://github.com/moda-gov-tw/PETsARD.git
 cd PETsARD
 ```
 
-Without Git, download the source code as a ZIP archive as described in [PyPI Install](../pypi-install) (Method 2-b). The folder that contains `pyproject.toml` is the **source root**; run all commands on this page from the source root unless stated otherwise.
+Without Git, download the source code as a ZIP archive as described in [PyPI Install](../pypi-install) (Method 2-b). The folder that contains `pyproject.toml` is the **source root**; run all commands on this page from the source root unless stated otherwise. The folder the command line is in when you run a command is the **working directory**; on this page, the working directory is the source root.
 
 ## Step 3: Create a Virtual Environment
 
@@ -95,7 +95,7 @@ pip install -e ".[all,advgan,llm]"
 | Extra | What it installs |
 |---|---|
 | `all` | The complete dependency set: data handling (numpy, pandas, pyyaml), evaluation (anonymeter, sdmetrics, xgboost, scikit-learn), synthesis (torch), Jupyter and Excel support |
-| `advgan` | Opacus and dp-accounting, which the updated DP AdvGAN (`DPflow_AdvGAN`) uses to train its discriminator with differentially private stochastic gradient descent (DP-SGD) and to account the privacy budget; `all` also includes them |
+| `advgan` | Opacus and dp-accounting, which DP AdvGAN (`DPflow_AdvGAN`) uses to train its discriminator with differentially private stochastic gradient descent (DP-SGD) and to account the privacy budget; `all` also includes them |
 | `llm` | Packages for the DP LLM text synthesizer: sentence-transformers, transformers, faiss-cpu, tiktoken, tqdm, and the openai, anthropic and google-genai SDKs |
 
 Version ranges follow `pyproject.toml`, for example `torch>=2.13.0,<3`.
@@ -104,7 +104,7 @@ Version ranges follow `pyproject.toml`, for example `torch>=2.13.0,<3`.
 
 ### GPU Acceleration (Optional)
 
-All extended features run on a CPU. The updated DP AdvGAN (`DPflow_AdvGAN`) trains on the GPU automatically when PyTorch detects a CUDA GPU.
+All extended features run on a CPU. DP AdvGAN (`DPflow_AdvGAN`) trains on the GPU automatically when PyTorch detects a CUDA GPU.
 
 PyTorch from PyPI includes the CUDA runtime on Linux (x86_64). On Windows, install a CUDA build of PyTorch **before** running `pip install -e ".[all,advgan,llm]"`. Choose an index URL on the [PyTorch website](https://pytorch.org/get-started/locally/) that matches the CUDA version of the graphics driver and provides PyTorch 2.13.0 or later, for example CUDA 12.6 or CUDA 13.0:
 
@@ -215,7 +215,7 @@ The imputer parameters are fixed, so results are reproducible across runs. Confi
 | Feature | CPU | RAM | GPU | Other requirements |
 |---|---|---|---|---|
 | JSON input and output, default synthesizer and evaluation | Any current CPU | Depends on the number of rows and columns | Not required | None |
-| Updated DP AdvGAN (PyTorch, Opacus) | A CPU is sufficient | Depends on the number of rows and columns | Optional; used automatically when a CUDA GPU is detected | Training time grows with the number of rows and `epochs` |
+| DP AdvGAN (PyTorch, Opacus) | A CPU is sufficient | Depends on the number of rows and columns | Optional; used automatically when a CUDA GPU is detected | Training time grows with the number of rows and `epochs` |
 | DP LLM text synthesizer (local inference with LM Studio) | 4 cores or more | 16 GB or more; 32 GB or more without a GPU | 16 GB of VRAM or more recommended; 24 GB or more for longer contexts, larger batches or higher throughput; CPU-only inference is also supported | 15 GB or more of free disk space (`openai/gpt-oss-20b` is about 12.11 GB); model context length of at least 32,768 tokens; sentence embeddings and FAISS nearest-neighbor search can run on the CPU |
 | Missing-data compensation (scikit-learn) | CPU; the MICE random forest uses all cores | Depends on the number of rows and features | Not required | None |
 
@@ -237,7 +237,7 @@ The path points to `petsard/__init__.py` under the source root, for example `<so
 python -c "from petsard import Executor; from petsard.loader.loader_pandas import LoaderPandasJson; from petsard.synthesizer.DPflow_Copula import DPflowCopulaSynthesizer; from petsard.synthesizer.DPflow_AdvGAN import DPflowAdvGANSynthesizer; from petsard.evaluator.text_evaluator import TextEvaluator; print('OK')"
 ```
 
-**3. Confirm the packages of the updated DP AdvGAN and the DP LLM text synthesizer**
+**3. Confirm the packages of DP AdvGAN and the DP LLM text synthesizer**
 
 ```bash
 python -c "import opacus, dp_accounting, sentence_transformers, faiss, tiktoken, openai, anthropic, google.genai; print('OK')"

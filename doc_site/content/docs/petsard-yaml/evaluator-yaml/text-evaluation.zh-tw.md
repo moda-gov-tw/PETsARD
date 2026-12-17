@@ -53,7 +53,7 @@ Evaluator:
     method: custom_method
     module_path: petsard/evaluator/text_evaluator.py
     class_name: TextEvaluator
-    text_parser: petsard/synthesizer/DP_LLM_synth/utils/bloodpressure_text_parser.py   # 相對於執行目錄
+    text_parser: petsard/synthesizer/DP_LLM_synth/utils/bloodpressure_text_parser.py   # 相對於工作目錄
     output_dir: ./llm_synth_output/text_eval/parsed   # 解析結果，供核對使用
     Evaluator:                              # 巢狀的PETsARD評測方法
       validity_check:
@@ -139,9 +139,9 @@ Reporter:
 | 參數 | 類型 | 必要性 | 說明 |
 |---|---|---|---|
 | `method` | `string` | 必要 | 固定值：`custom_method` |
-| `module_path` | `string` | 必要 | `petsard/evaluator/text_evaluator.py`，由執行目錄或Python路徑(可編輯模式安裝後即原始碼根目錄)解析 |
+| `module_path` | `string` | 必要 | `petsard/evaluator/text_evaluator.py`，由工作目錄或Python路徑(可編輯模式安裝後即原始碼根目錄)解析 |
 | `class_name` | `string` | 必要 | `TextEvaluator`或`TextEvaluatorWithControl` |
-| `text_parser` | `string` | 必要 | 解析程式`.py`檔的路徑，相對於執行目錄 |
+| `text_parser` | `string` | 必要 | 解析程式`.py`檔的路徑，相對於工作目錄 |
 | `text_parser_entry` | `string` | 選用 | 解析函式名稱，預設為`text_parser` |
 | `Evaluator` | `dict` | 必要 | 巢狀的PETsARD評測方法區塊，寫法與最外層的Evaluator區塊相同：`{名稱: {method: ..., 其他參數}}` |
 | `output_dir` | `string` | 選用 | 解析結果的輸出目錄，輸出`parsed_ori.csv`、`parsed_syn.csv`，使用`TextEvaluatorWithControl`時另輸出`parsed_control.csv`(編碼為UTF-8 with BOM) |

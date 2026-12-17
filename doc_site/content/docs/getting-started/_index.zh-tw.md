@@ -22,6 +22,12 @@ exec.run()
 2. **Schema YAML**：一個資料表對應一個 Schema 設定
 3. **Constraints YAML**（可選）：一個資料表對應一個約束條件設定
 
+{{< callout type="info" >}}
+**工作目錄**：指執行 Python 指令時，命令列（命令提示字元、PowerShell 或終端機）當下所在的資料夾，並非 PETsARD 的安裝位置。設定檔中資料檔案的相對路徑以工作目錄為基準，輸出檔案也儲存於工作目錄。例如於 `C:\petsard-demo` 執行 `python run.py` 時，工作目錄為 `C:\petsard-demo`，設定檔中的 `filepath: data.csv` 即為 `C:\petsard-demo\data.csv`。
+
+以 `cd` 指令切換至指定資料夾，例如 `cd C:\petsard-demo`。確認目前的工作目錄時，Windows 命令提示字元輸入 `cd`，PowerShell、macOS 及 Linux 輸入 `pwd`。
+{{< /callout >}}
+
 ## 什麼是 YAML？
 
 YAML（YAML Ain't Markup Language）是一種人類可讀的資料序列化格式，PETsARD 使用它來進行實驗設定。
@@ -57,7 +63,7 @@ YAML（YAML Ain't Markup Language）是一種人類可讀的資料序列化格�
 5. **[差分隱私：表格與文字之差分隱私合成器](../petsard-yaml/synthesizer-yaml/dp-synthesizers)**
 
   - 合成資料需具備涵蓋整個流程之差分隱私保證時
-  - 以DP Copula或更新版DP AdvGAN合成表格資料，以本機模型執行之DP LLM文字合成器合成自由文字；合成文字以[文字資料評測](../petsard-yaml/evaluator-yaml/text-evaluation)評估
+  - 以DP Copula或DP AdvGAN合成表格資料，以本機模型執行之DP LLM文字合成器合成自由文字；合成文字以[文字資料評測](../petsard-yaml/evaluator-yaml/text-evaluation)評估
 
 6. **[缺失資料：以Median、KNN、MICE補償缺失資料](missing-compensation)**
 

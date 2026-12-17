@@ -11,7 +11,9 @@ next: docs/getting-started
 本教學以程式產生一份零售連鎖通路的小型會員資料，每個步驟皆可完整重現。完整參數說明請參見[缺失資料補償(Preprocessor YAML)]({{< ref "/docs/petsard-yaml/preprocessor-yaml/missing-compensation" >}})。
 
 {{< callout type="info" >}}
-請先依[擴充功能安裝]({{< ref "/docs/installation/extended-features" >}})完成環境設定，並於已啟動的虛擬環境中執行本頁指令。本教學所有檔案皆建立於工作目錄。
+請先依[擴充功能安裝]({{< ref "/docs/installation/extended-features" >}})完成環境設定，並於已啟動的虛擬環境中執行本頁指令。
+
+**工作目錄**：本教學的所有檔案皆放在同一個資料夾，即執行指令時命令列所在的資料夾。本教學以新建的`petsard-tutorial`資料夾作為工作目錄，各步驟儲存的程式與設定檔，以及執行後產生的資料與結果檔，皆位於此資料夾。
 {{< /callout >}}
 
 ## 運作方式
@@ -22,7 +24,14 @@ next: docs/getting-started
 
 ## 步驟1：準備範例資料
 
-將下列程式儲存為`make_members.py`：
+建立並進入工作目錄，後續指令皆於此資料夾執行：
+
+```bash
+mkdir petsard-tutorial
+cd petsard-tutorial
+```
+
+將下列程式儲存為工作目錄中的`make_members.py`：
 
 ```python
 import numpy as np
@@ -88,7 +97,7 @@ python make_members.py
 
 ## 步驟2：撰寫YAML
 
-將下列設定儲存為`missing-compensation.yaml`：
+將下列設定儲存為工作目錄中的`missing-compensation.yaml`：
 
 ```yaml
 Loader:
@@ -146,7 +155,7 @@ Reporter:
 
 ## 步驟3：執行
 
-將下列程式儲存為`run_compensation.py`：
+將下列程式儲存為工作目錄中的`run_compensation.py`：
 
 ```python
 from petsard import Executor
@@ -287,7 +296,7 @@ print(local[observed].equals(result[observed]))              # True
 
 ## 步驟6：合成補償後資料
 
-補償後檔案為一般CSV檔案，可作為任何PETsARD流程輸入。將下列設定儲存為`synthesis.yaml`：
+補償後檔案為一般CSV檔案，可作為任何PETsARD流程輸入。將下列設定儲存為工作目錄中的`synthesis.yaml`：
 
 ```yaml
 Loader:

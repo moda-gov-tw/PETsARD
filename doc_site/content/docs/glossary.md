@@ -217,6 +217,10 @@ Technical terms and definitions used in PETsARD documentation (alphabetically or
 - **VAE**: Variational Autoencoder. A generative model that learns latent representations of data through an encoder and decoder. TVAE is based on this architecture.
 - **Validity**: Degree to which data accurately reflects fundamental characteristics and structure.
 
+## W
+
+- **Working Directory**: The folder the command line is in when you run a Python command. Relative paths of data files in a configuration are resolved from it, and output files are saved there.
+
 ## X
 
 - **XGBoost**: eXtreme Gradient Boosting. Gradient boosting decision tree algorithm used for classification and regression tasks in PETsARD MLUtility V2.
