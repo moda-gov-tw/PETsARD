@@ -44,7 +44,7 @@ eval_result = evaluator.eval({
 })
 quality_score = eval_result['global']
 
-# Machine learning utility assessment (new version)
+# Machine learning utility assessment
 evaluator = Evaluator('mlutility', task_type='classification', target='income')
 evaluator.create()
 eval_result = evaluator.eval({
@@ -81,12 +81,11 @@ def __init__(
         - **Data Quality Assessment**:
             - `'sdmetrics-diagnosticreport'`: Data diagnostic report
             - `'sdmetrics-qualityreport'`: Data quality report
-        - **Machine Learning Utility Assessment (Legacy)**:
-            - `'mlutility-classification'`: Classification utility (multiple models)
-            - `'mlutility-regression'`: Regression utility (multiple models)
+        - **Machine Learning Utility Assessment**:
+            - `'mlutility'`: Unified interface; set the task with the task_type parameter (recommended)
+            - `'mlutility-classification'`: Classification utility (XGBoost)
+            - `'mlutility-regression'`: Regression utility (XGBoost)
             - `'mlutility-cluster'`: Clustering utility (K-means)
-        - **Machine Learning Utility Assessment (New, Recommended)**:
-            - `'mlutility'`: Unified interface (requires task_type parameter)
         - **Statistical Assessment**:
             - `'stats'`: Statistical difference comparison
         - **Default Method**:
@@ -142,5 +141,5 @@ Please refer to PETsARD YAML documentation for details.
     - SDMetrics and Stats: Only require ori and syn two datasets
 - **Best Practice**: Use YAML configuration files rather than direct Python API
 - **Method Call Order**: Must call `create()` before calling `eval()`
-- **MLUtility Version**: Recommend using new MLUtility (with task_type) rather than legacy separate interfaces
+- **MLUtility Usage**: Use `mlutility` and set the task with task_type
 - **Documentation Note**: This documentation is for internal development team reference only, backward compatibility is not guaranteed

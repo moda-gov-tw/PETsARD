@@ -50,7 +50,7 @@ Based on your environment conditions, please select the appropriate installation
 
 ### Extended Features
 
-- **[Extended Features Setup](extended-features)** - Environments using the features added in this edition
+- **[Extended Features Setup](extended-features)** - Environments using the extended features
   - Editable installation from the source code
   - JSON input and output
   - Differentially private synthesizers: DP Copula, DP AdvGAN (opacus, dp-accounting) and the DP LLM text synthesizer (LM Studio)

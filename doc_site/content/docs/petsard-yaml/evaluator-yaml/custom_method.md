@@ -104,8 +104,8 @@ Defines the result granularities returned by the evaluator:
 
 {{< callout type="warning" >}}
 **Important Path Configuration Notes**
-- If Python file is in the same directory as YAML file: use filename only (e.g., `custom-evaluation.py`)
-- If executing from another directory: use relative path (e.g., `petsard-yaml/evaluator-yaml/custom-evaluation.py`)
+- If the Python file is in the working directory: use the filename only (e.g., `custom-evaluation.py`)
+- If the Python file is in another folder: use its path relative to the working directory (e.g., `petsard-yaml/evaluator-yaml/custom-evaluation.py`)
 - Path is relative to the working directory where PETsARD is executed
 {{< /callout >}}
 

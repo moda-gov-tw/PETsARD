@@ -23,7 +23,7 @@ Our only public class is `Executor`, and users interact with PETsARD through YAM
 3. **Constraints YAML** (optional): One data table corresponds to one constraint configuration
 
 {{< callout type="info" >}}
-**Working directory**: the folder the command line (Command Prompt, PowerShell or a terminal) is in when you run the Python command, not the folder where PETsARD is installed. Relative paths of data files in a configuration are resolved from the working directory, and output files are saved there. For example, if you run `python run.py` in `C:\petsard-demo`, the working directory is `C:\petsard-demo`, and `filepath: data.csv` in the configuration refers to `C:\petsard-demo\data.csv`.
+**Working directory**: the folder the command line (Command Prompt, PowerShell or a terminal) is in when you run the Python command, which is not necessarily the folder where PETsARD is installed. Relative paths of data files in a configuration are resolved from the working directory, and output files are saved there unless another path is given. For example, if you run `python run.py` in `C:\petsard-demo`, the working directory is `C:\petsard-demo`, and `filepath: data.csv` in the configuration refers to `C:\petsard-demo\data.csv`.
 
 Use `cd` to change to a folder, for example `cd C:\petsard-demo`. To show the current working directory, enter `cd` in the Windows Command Prompt, or `pwd` in PowerShell, macOS and Linux.
 {{< /callout >}}
@@ -53,7 +53,7 @@ The following scenarios guide you in choosing the right YAML configuration:
   - When you have pre-synthesized data
   - For evaluating existing privacy-enhanced solutions
 
-The following scenarios use the extended features of this edition. Prepare the environment with [Extended Features Setup](../installation/extended-features) first:
+The following scenarios use the extended features. Prepare the environment with [Extended Features Setup](../installation/extended-features) first:
 
 4. **[Semi-structured Data: JSON Input and Output](../petsard-yaml/loader-yaml/json-format)**
 

@@ -132,6 +132,7 @@ processor = Processor(metadata=schema, config=custom_config)
 
 Processor supports the following processing steps:
 
+0. **constant**: Constant column handling (automatic, no configuration needed)
 1. **missing**: Missing value handling
 2. **outlier**: Outlier detection and handling
 3. **encoder**: Categorical variable encoding
@@ -139,6 +140,8 @@ Processor supports the following processing steps:
 5. **discretizing**: Discretization (mutually exclusive with encoder)
 
 Default sequence: `['missing', 'outlier', 'encoder', 'scaler']`
+
+**Automatic Constant Column Handling**: Processor detects and handles columns in which every value is the same (constant columns). Such columns can cause errors in some synthesis algorithms (such as Copula), so they are removed automatically in preprocessing and restored automatically in postprocessing. This is enabled by default and needs no configuration.
 
 ## Default Processing Methods
 

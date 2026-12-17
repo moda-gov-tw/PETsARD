@@ -44,7 +44,7 @@ eval_result = evaluator.eval({
 })
 quality_score = eval_result['global']
 
-# 機器學習效用評測（新版）
+# 機器學習效用評測
 evaluator = Evaluator('mlutility', task_type='classification', target='income')
 evaluator.create()
 eval_result = evaluator.eval({
@@ -81,12 +81,11 @@ def __init__(
         - **資料品質評測**：
             - `'sdmetrics-diagnosticreport'`：資料診斷報告
             - `'sdmetrics-qualityreport'`：資料品質報告
-        - **機器學習效用評測（舊版）**：
-            - `'mlutility-classification'`：分類效用（多模型）
-            - `'mlutility-regression'`：迴歸效用（多模型）
+        - **機器學習效用評測**：
+            - `'mlutility'`：統一介面，以 task_type 參數指定任務（推薦）
+            - `'mlutility-classification'`：分類效用（XGBoost）
+            - `'mlutility-regression'`：迴歸效用（XGBoost）
             - `'mlutility-cluster'`：聚類效用（K-means）
-        - **機器學習效用評測（新版，推薦）**：
-            - `'mlutility'`：統一介面（需搭配 task_type 參數）
         - **統計評測**：
             - `'stats'`：統計差異比較
         - **預設方法**：
@@ -142,5 +141,5 @@ eval_result = evaluator.eval({
     - SDMetrics 和 Stats：只需要 ori 和 syn 兩組資料
 - **建議作法**：使用 YAML 配置檔而非直接使用 Python API
 - **方法調用順序**：必須先呼叫 `create()` 再呼叫 `eval()`
-- **MLUtility 版本**：建議使用新版 MLUtility（搭配 task_type）而非舊版分離介面
+- **MLUtility 用法**：建議使用 `mlutility` 並以 task_type 指定任務
 - **文件說明**：本段文件僅供開發團隊內部參考，不保證向後相容

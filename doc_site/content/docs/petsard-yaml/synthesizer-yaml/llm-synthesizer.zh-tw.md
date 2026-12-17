@@ -17,4 +17,4 @@ next: docs/petsard-yaml/synthesizer-yaml/dp-synthesizers
 請改用差分隱私合成器：
 
 1. DP LLM文字合成器dp-llm-synth：`method: custom_method`，`module_path: petsard/synthesizer/DP_LLM_synthesizer.py`，`class_name: DP_LLM_synthesizer`，說明見[差分隱私合成器]({{< ref "/docs/petsard-yaml/synthesizer-yaml/dp-synthesizers" >}})。
-2. 設定`module_path: petsard/synthesizer/LLM_synthesizer.py`時，本版本以錯誤訊息停止，並指出替代方法。
+2. 設定`module_path: petsard/synthesizer/LLM_synthesizer.py`時，PETsARD以錯誤訊息停止，並指出替代方法。

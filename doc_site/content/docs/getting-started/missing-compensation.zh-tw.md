@@ -180,7 +180,7 @@ python run_compensation.py
 
 Reporter輸出`petsard_Loader[local_members]_Preprocessor[compensation].csv`，與`local_members.csv`同為120筆、8個欄位，30個特徵缺失格皆已補值。使用Median方法時，每個補值為該特徵於參考資料的中位數：`annual_income`為636.85，`monthly_spend`為3.48，`store_visits`為7.0。
 
-下列程式確認所有缺失格皆已補值，且所有觀測值維持原值：
+將下列程式儲存為工作目錄中的`check_compensation.py`，並執行`python check_compensation.py`，確認所有缺失格皆已補值，且所有觀測值維持原值：
 
 ```python
 import pandas as pd
@@ -321,7 +321,9 @@ Reporter:
     source: 'Postprocessor'
 ```
 
-以相同的三行Python程式執行：
+`filepath`為步驟4的補償後檔案。如於步驟5設定不同的Preprocessor實驗名稱，請改為對應的檔名，例如`petsard_Loader[local_members]_Preprocessor[compensation_knn].csv`。
+
+將下列程式儲存為工作目錄中的`run_synthesis.py`，並執行`python run_synthesis.py`：
 
 ```python
 from petsard import Executor

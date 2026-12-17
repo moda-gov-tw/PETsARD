@@ -17,4 +17,4 @@ Do not use the LLM text synthesizer (`class_name: LLM_synthesizer`) for syntheti
 Use the differentially private synthesizers instead:
 
 1. The DP LLM text synthesizer dp-llm-synth: `method: custom_method`, `module_path: petsard/synthesizer/DP_LLM_synthesizer.py`, `class_name: DP_LLM_synthesizer`. See [Differentially Private Synthesizers]({{< ref "/docs/petsard-yaml/synthesizer-yaml/dp-synthesizers" >}}).
-2. With `module_path: petsard/synthesizer/LLM_synthesizer.py`, this version stops with an error message that names the replacement.
+2. With `module_path: petsard/synthesizer/LLM_synthesizer.py`, PETsARD stops with an error message that names the replacement.

@@ -6,9 +6,9 @@ prev: docs/installation/dl-support-check
 next: docs/installation
 ---
 
-適用於使用本版新增**擴充功能**的環境。
+適用於使用**擴充功能**的環境。
 
-本版為PETsARD新增四項功能：半結構化JSON資料讀取與輸出、合成文字之文字評測模組、提供Median、KNN、MICE三種方法的缺失資料補償模組，以及整個流程滿足差分隱私之合成器(DP Copula、DP AdvGAN及DP LLM文字合成器)。本文件說明以可編輯模式自原始碼安裝PETsARD、安裝各項功能所需套件、設定LM Studio以於本機執行大型語言模型(LLM)推論、選擇合適的硬體規格，以及驗證安裝結果的方式。
+PETsARD的擴充功能共四項：半結構化JSON資料讀取與輸出、合成文字之文字評測模組、提供Median、KNN、MICE三種方法的缺失資料補償模組，以及整個流程滿足差分隱私之合成器(DP Copula、DP AdvGAN及DP LLM文字合成器)。本文件說明以可編輯模式自原始碼安裝PETsARD、安裝各項功能所需套件、設定LM Studio以於本機執行大型語言模型(LLM)推論、選擇合適的硬體規格，以及驗證安裝結果的方式。
 
 ## 各功能的需求
 
@@ -27,7 +27,7 @@ next: docs/installation
 
 ## 步驟1：準備Python
 
-本版支援Python 3.10與3.11(`pyproject.toml`設定`requires-python = ">=3.10,<3.12"`)，建議使用Python 3.11.5以上版本(例如3.11.9)：於Python 3.10及3.11.0至3.11.4，部分相依套件(soupsieve；Python 3.10另有tornado、filelock)會安裝含已知弱點之舊版，因其修正版需較新之Python，評估說明見原始碼根目錄之`.trivyignore.yaml`。`py -3.11 --version`與`python3.11 --version`會顯示完整版本號碼。
+PETsARD支援Python 3.10與3.11(`pyproject.toml`設定`requires-python = ">=3.10,<3.12"`)，建議使用Python 3.11.5以上版本(例如3.11.9)：於Python 3.10及3.11.0至3.11.4，部分相依套件(soupsieve；Python 3.10另有tornado、filelock)會安裝含已知弱點之舊版，因其修正版需較新之Python，評估說明見原始碼根目錄之`.trivyignore.yaml`。`py -3.11 --version`與`python3.11 --version`會顯示完整版本號碼。
 
 ```bash
 # Windows：列出已安裝的Python版本，並確認3.11可執行
@@ -47,7 +47,7 @@ git clone https://github.com/moda-gov-tw/PETsARD.git
 cd PETsARD
 ```
 
-未安裝Git時，可依[PyPI安裝](../pypi-install)方式2-b下載原始碼ZIP檔。含`pyproject.toml`的資料夾即**原始碼根目錄**，本文件指令除另有說明外，皆於原始碼根目錄執行。執行指令時命令列所在的資料夾稱為**工作目錄**，依本文件操作時，工作目錄即為原始碼根目錄。
+未安裝Git時，可依[PyPI安裝](../pypi-install)方式2-b下載原始碼ZIP檔。含`pyproject.toml`的資料夾即**原始碼根目錄**，本頁指令除另有說明外，皆於原始碼根目錄執行。執行指令時命令列所在的資料夾稱為**工作目錄**，本頁的工作目錄即為原始碼根目錄。
 
 ## 步驟3：建立虛擬環境
 
@@ -125,7 +125,7 @@ DP LLM文字合成器將提示傳送至本機LM Studio的OpenAI相容API伺服�
 ### 安裝LM Studio與下載模型
 
 1. 至[https://lmstudio.ai](https://lmstudio.ai)下載並安裝LM Studio。
-2. 於**Discover**頁面搜尋並下載所需模型。本版範例設定檔使用下列模型：
+2. 於**Discover**頁面搜尋並下載所需模型。範例設定檔使用下列模型：
 
 | 模型 | 特性 |
 |---|---|

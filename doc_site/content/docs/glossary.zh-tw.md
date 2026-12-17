@@ -69,7 +69,7 @@ PETsARD 文件中的專有名詞與術語說明（按注音符號排序）。
 
 - **MAE**：Mean Absolute Error. 平均絕對誤差，迴歸任務的評估指標。
 - **MCC**：Matthews Correlation Coefficient. Matthews 相關係數，綜合考慮混淆矩陣所有要素的分類評估指標。
-- **MLUtility**：PETsARD 中評估合成資料機器學習實用性的模組。V1 版本同時評估多種模型（已下架），V2 版本使用 XGBoost（分類/迴歸）和 K-means（聚類）。
+- **MLUtility**：PETsARD 中評估合成資料機器學習實用性的模組。分類與迴歸任務使用 XGBoost，聚類任務使用 K-means。
 - **MSE**：Mean Squared Error. 均方誤差，迴歸任務的評估指標。
 - **mpUCCs**：Maximal Partial Unique Column Combinations. 最大部分唯一欄位組合，用於先進的指認性風險評估的理論基礎。
 
@@ -132,7 +132,7 @@ PETsARD 文件中的專有名詞與術語說明（按注音符號排序）。
 
 ## X
 
-- **XGBoost**：eXtreme Gradient Boosting. 在 PETsARD MLUtility V2 中用於分類和迴歸任務的梯度提升決策樹演算法。
+- **XGBoost**：eXtreme Gradient Boosting. 在 PETsARD MLUtility 中用於分類和迴歸任務的梯度提升決策樹演算法。
 
 ## Y
 
@@ -189,7 +189,7 @@ PETsARD 文件中的專有名詞與術語說明（按注音符號排序）。
 
 ## ㄍ
 
-- **工作目錄**：Working Directory. 執行 Python 指令時命令列所在的資料夾。設定檔中資料檔案的相對路徑以此為基準，輸出檔案也儲存於此。
+- **工作目錄**：Working Directory. 執行 Python 指令時命令列所在的資料夾。設定檔中資料檔案的相對路徑以此為基準，未另行指定路徑時，輸出檔案也儲存於此。
 - **高斯耦合**：Gaussian Copula. PETsARD 內建的預設合成方法，利用高斯分布和 Copula 函數保留資料間的相關性結構。使用 Numba JIT 編譯技術加速運算。
 - **隔離森林**：Isolation Forest. 基於決策樹的異常檢測演算法，用於識別資料中的離群值，是 PETsARD 支援的離群值處理方法之一。
 

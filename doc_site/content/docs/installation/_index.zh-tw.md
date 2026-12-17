@@ -50,7 +50,7 @@ next: docs/data-preparation
 
 ### 擴充功能
 
-- **[擴充功能安裝](extended-features)** - 使用本版新增功能的環境
+- **[擴充功能安裝](extended-features)** - 使用擴充功能的環境
   - 自原始碼以可編輯模式安裝
   - JSON讀取與輸出
   - 差分隱私合成器：DP Copula、DP AdvGAN(opacus、dp-accounting)及DP LLM文字合成器(LM Studio)

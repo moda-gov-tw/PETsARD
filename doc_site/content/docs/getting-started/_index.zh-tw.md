@@ -23,7 +23,7 @@ exec.run()
 3. **Constraints YAML**（可選）：一個資料表對應一個約束條件設定
 
 {{< callout type="info" >}}
-**工作目錄**：指執行 Python 指令時，命令列（命令提示字元、PowerShell 或終端機）當下所在的資料夾，並非 PETsARD 的安裝位置。設定檔中資料檔案的相對路徑以工作目錄為基準，輸出檔案也儲存於工作目錄。例如於 `C:\petsard-demo` 執行 `python run.py` 時，工作目錄為 `C:\petsard-demo`，設定檔中的 `filepath: data.csv` 即為 `C:\petsard-demo\data.csv`。
+**工作目錄**：指執行 Python 指令時，命令列（命令提示字元、PowerShell 或終端機）當下所在的資料夾，不一定是 PETsARD 的安裝位置。設定檔中資料檔案的相對路徑以工作目錄為基準，未另行指定路徑時，輸出檔案也儲存於工作目錄。例如於 `C:\petsard-demo` 執行 `python run.py` 時，工作目錄為 `C:\petsard-demo`，設定檔中的 `filepath: data.csv` 即為 `C:\petsard-demo\data.csv`。
 
 以 `cd` 指令切換至指定資料夾，例如 `cd C:\petsard-demo`。確認目前的工作目錄時，Windows 命令提示字元輸入 `cd`，PowerShell、macOS 及 Linux 輸入 `pwd`。
 {{< /callout >}}
@@ -53,7 +53,7 @@ YAML（YAML Ain't Markup Language）是一種人類可讀的資料序列化格�
   - 當您想評估其他解決方案的合成資料時
   - 使用我們的評測指標來評估外部合成的資料
 
-下列情境使用本版的擴充功能，請先依[擴充功能安裝](../installation/extended-features)完成環境設定：
+下列情境使用擴充功能，請先依[擴充功能安裝](../installation/extended-features)完成環境設定：
 
 4. **[半結構化資料：JSON讀取與輸出](../petsard-yaml/loader-yaml/json-format)**
 

@@ -17,4 +17,4 @@ next: docs/petsard-yaml/synthesizer-yaml/dp-synthesizers
 請改用差分隱私合成器：
 
 1. DP AdvGAN：`method: DPflow_AdvGAN`，整個流程滿足差分隱私，說明見[差分隱私合成器]({{< ref "/docs/petsard-yaml/synthesizer-yaml/dp-synthesizers" >}})。
-2. 設定`method: AdvGAN`時，本版本以錯誤訊息停止，並指出替代方法。
+2. 設定`method: AdvGAN`時，PETsARD以錯誤訊息停止，並指出替代方法。

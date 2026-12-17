@@ -17,4 +17,4 @@ Do not use the AdvGAN synthesizer (`method: AdvGAN`) for synthetic data that nee
 Use the differentially private synthesizers instead:
 
 1. DP AdvGAN, `method: DPflow_AdvGAN`; the whole flow is differentially private. See [Differentially Private Synthesizers]({{< ref "/docs/petsard-yaml/synthesizer-yaml/dp-synthesizers" >}}).
-2. With `method: AdvGAN`, this version stops with an error message that names the replacement.
+2. With `method: AdvGAN`, PETsARD stops with an error message that names the replacement.

@@ -56,5 +56,5 @@ Our example `custom-synthesis.py` implements a simple synthesizer that:
 This preserves the distribution of each column while removing relationships between columns - useful for simple anonymization or as a baseline.
 
 {{< callout type="info" >}}
-The Python file should be in the same directory as your notebook or YAML file.
+Place the Python file in the working directory (the folder the Python command or notebook runs in), or set `module_path` to its path relative to the working directory.
 {{< /callout >}}

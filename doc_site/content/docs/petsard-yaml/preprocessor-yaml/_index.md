@@ -94,11 +94,16 @@ Preprocessor:
 
 Preprocessor supports the following processing steps, executed in order:
 
+0. **constant**: Constant column handling (automatic, no configuration needed)
 1. **[missing]({{< ref "missing-handling" >}})**: Missing value handling
 2. **[outlier]({{< ref "outlier-handling" >}})**: Outlier handling
 3. **[encoder]({{< ref "encoding" >}})**: Categorical variable encoding
 4. **[scaler]({{< ref "scaling" >}})**: Numerical normalization
 5. **[discretizing]({{< ref "discretizing" >}})**: Discretization (mutually exclusive with encoder)
+
+{{< callout type="info" >}}
+**Automatic Constant Column Handling**: The system detects and handles columns in which every value is the same (constant columns). Such columns can cause errors in some synthesis algorithms (such as Copula), so they are removed automatically in preprocessing and restored automatically in postprocessing (Postprocessor). This is enabled by default and needs no configuration.
+{{< /callout >}}
 
 ## Default Processing Methods
 

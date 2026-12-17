@@ -123,7 +123,7 @@ Technical terms and definitions used in PETsARD documentation (alphabetically or
 - **Metadata**: Information describing data characteristics, including field types, distributions, constraints, etc.
 - **Metadater**: In PETsARD, refers to the core system component responsible for managing and maintaining data schema information, uniformly handling metadata requirements for all modules.
 - **Missing Value Handling**: Techniques for handling missing data, including deletion, mean imputation, mode imputation, median imputation, etc.
-- **MLUtility**: Module in PETsARD evaluating machine learning utility of synthetic data. V1 version evaluated multiple models simultaneously (deprecated), V2 version uses XGBoost (classification/regression) and K-means (clustering).
+- **MLUtility**: Module in PETsARD evaluating machine learning utility of synthetic data. Classification and regression tasks use XGBoost, and clustering tasks use K-means.
 - **Model Parameters**: Internal configuration of machine learning models, such as neural network weights.
 - **mpUCCs**: Maximal Partial Unique Column Combinations. Theoretical foundation for advanced singling out risk assessment.
 - **MSE**: Mean Squared Error. Mean squared error, evaluation metric for regression tasks.
@@ -219,11 +219,11 @@ Technical terms and definitions used in PETsARD documentation (alphabetically or
 
 ## W
 
-- **Working Directory**: The folder the command line is in when you run a Python command. Relative paths of data files in a configuration are resolved from it, and output files are saved there.
+- **Working Directory**: The folder the command line is in when you run a Python command. Relative paths of data files in a configuration are resolved from it, and output files are saved there unless another path is given.
 
 ## X
 
-- **XGBoost**: eXtreme Gradient Boosting. Gradient boosting decision tree algorithm used for classification and regression tasks in PETsARD MLUtility V2.
+- **XGBoost**: eXtreme Gradient Boosting. Gradient boosting decision tree algorithm used for classification and regression tasks in PETsARD MLUtility.
 
 ## Y
 
