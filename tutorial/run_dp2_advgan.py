@@ -1,5 +1,5 @@
-# run_dp2_advgan.py -- differentially private synthesis 2 of 3: updated DP AdvGAN (DPflow_AdvGAN), structured data (CSV)
-# 差分隱私合成範例 2/3：更新版DP AdvGAN(DPflow_AdvGAN)，結構化資料(CSV)
+# run_dp2_advgan.py -- differentially private synthesis 2 of 3: DP AdvGAN (DPflow_AdvGAN), structured data (CSV)
+# 差分隱私合成範例 2/3：DP AdvGAN(DPflow_AdvGAN)，結構化資料(CSV)
 import json
 
 from petsard import Executor

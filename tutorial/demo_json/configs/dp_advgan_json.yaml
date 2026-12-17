@@ -1,5 +1,5 @@
-# JSON demo 1 of 3 -- updated DP AdvGAN (DPflow_AdvGAN) on JSON records, with JSON output.
-# JSON 範例 1/3：以更新版DP AdvGAN(DPflow_AdvGAN)合成JSON資料，並以JSON格式輸出。
+# JSON demo 1 of 3 -- DP AdvGAN (DPflow_AdvGAN) on JSON records, with JSON output.
+# JSON 範例 1/3：以DP AdvGAN(DPflow_AdvGAN)合成JSON資料，並以JSON格式輸出。
 #
 # Run from tutorial/:  python -X utf8 run_json1.py
 # 請在 tutorial 資料夾執行：python -X utf8 run_json1.py

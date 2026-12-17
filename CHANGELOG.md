@@ -6,7 +6,7 @@
 
 ### Breaking Changes
 
-- **synthesizer**: Move the initial AdvGAN synthesizer (`method: AdvGAN`) and the initial LLM
+- **synthesizer**: Move the AdvGAN synthesizer (`method: AdvGAN`) and the LLM
   text synthesizer (`custom_method` with class `LLM_synthesizer`) to the `initial-methods` branch
   (tag `initial-methods-v1`), kept for research comparison and for reproducing results produced
   with them; their synthetic output does not carry a differential privacy guarantee covering the
@@ -24,7 +24,7 @@
   error instead of returning an empty table when no valid row is generated
 
 - **utils**: A `custom_method` module that is not found now raises `UnableToLoadError` (with the
-  replacement hint for a removed initial module) also when the tests run through a console-script
+  replacement hint for a module moved to the `initial-methods` branch) also when the tests run through a console-script
   launcher such as `pytest.exe` or when an unrelated `.py` file is on `sys.path`: a non-directory
   `sys.path` entry is a candidate only when it is a `.py` file with the file name of `module_path`
 
@@ -39,7 +39,7 @@
   (direct use), or to generate as many rows as the training data (through the Synthesizer front end
   or Executor)
 
-- **synthesizer**: A `method:` set to a name of the initial LLM synthesizer (`llm-synth`, the
+- **synthesizer**: A `method:` set to a name of the LLM text synthesizer (`llm-synth`, the
   experiment name of its examples, or `LLM_synthesizer`, its class) now gets an error that names the
   DP LLM synthesizer (`custom_method` with `DP_LLM_synthesizer.py`); these names were never valid
   methods and used to get the plain unsupported-method error. The DP LLM synthesizer no longer
@@ -66,16 +66,19 @@
 
 ### Documentation
 
-- Move the guides, demo configurations, notebooks and tutorial examples of the initial methods to
-  the `initial-methods` branch. `README.md` gets a "Synthesis Methods and Privacy Guarantees"
-  section; `tutorial/README.md` and the documentation site note the branch and the privacy limits
-  of the initial methods, and the former pages of the initial methods on the documentation site
-  now explain the move and point to the differentially private synthesizers
+- Move the guides, demo configurations, notebooks and tutorial examples of the AdvGAN synthesizer and
+  the LLM text synthesizer to the `initial-methods` branch. `tutorial/README.md` and the
+  documentation site note the branch and the privacy limits of these two synthesizers, and their
+  former pages on the documentation site now explain the move and point to the differentially
+  private synthesizers
 
-- `tutorial/run_json1.py` runs the updated DP AdvGAN (`DPflow_AdvGAN`) on JSON records with JSON
+- `tutorial/run_json1.py` runs DP AdvGAN (`DPflow_AdvGAN`) on JSON records with JSON
   output, and `tutorial/run_llm1.py` runs dp-llm-synth (the same script as `run_dp3_llm.py`), so
   the commands of the course recording stay the same; `tutorial/README.md` maps the course units
-  and the initial-method examples of the recording to these files
+  and the examples of the recording to these files
+
+- Define the working directory in the documentation site (Getting Started, Extended Features Setup,
+  the missing-data tutorial and the Glossary)
 
 - Recommend Python 3.11.5 or later, install the text example with the `llm` extra, and describe
   the installation from the source root in `README.md`
