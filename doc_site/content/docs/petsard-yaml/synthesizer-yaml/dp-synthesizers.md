@@ -5,6 +5,11 @@ weight: 658
 prev: docs/petsard-yaml/synthesizer-yaml/sdv-methods
 next: docs/petsard-yaml/synthesizer-yaml
 math: true
+aliases:
+  - /docs/getting-started/json-advgan-synthesis/
+  - /docs/getting-started/llm-text-synthesis/
+  - /docs/petsard-yaml/synthesizer-yaml/advgan/
+  - /docs/petsard-yaml/synthesizer-yaml/llm-synthesizer/
 ---
 
 PETsARD provides three differentially private synthesizers. The whole flow, from reading the data to writing the synthetic data, satisfies $(\varepsilon, \delta)$ differential privacy, and every run writes a privacy report:
@@ -17,10 +22,6 @@ PETsARD provides three differentially private synthesizers. The whole flow, from
 
 {{< callout type="info" >}}
 `DPflow_AdvGAN` needs the `advgan` extra (opacus, dp-accounting). The DP LLM text synthesizer needs the `llm` extra and a model served locally by LM Studio or another OpenAI-compatible server. See [Extended Features](../../../installation/extended-features).
-{{< /callout >}}
-
-{{< callout type="info" >}}
-Privacy guarantee limitation: the synthetic output of the AdvGAN synthesizer (`method: AdvGAN`) and the LLM text synthesizer (`class_name: LLM_synthesizer`) does not carry a differential privacy guarantee covering the whole flow, so they have moved to the [initial-methods branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`), kept for research comparison only; when a differential privacy guarantee is needed, use the three synthesizers on this page.
 {{< /callout >}}
 
 ## Before You Start

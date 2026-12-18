@@ -36,29 +36,23 @@ VALID_SYNTHESIZER_METHODS = [
     "DPflow_AdvGAN",
 ]
 
-# Method names of the initial methods, which moved to the initial-methods branch (the part before
-# the first dash, upper case, as in SynthesizerMap.map), and the replacement named in the error message
-_REMOVED_LLM_HINT = (
-    "The initial LLM synthesizer is not in this branch: "
-    "it has moved to the initial-methods branch (tag initial-methods-v1), kept for "
-    "research comparison only, because its synthetic output carries no differential "
-    "privacy guarantee covering the whole flow; "
-    "use method: custom_method "
+# Method names that are not synthesizer methods of PETsARD but have a differentially private
+# synthesizer to use (the part before the first dash, upper case, as in SynthesizerMap.map),
+# and the hint added to the unsupported-method error message
+_DP_LLM_HINT = (
+    "To synthesize text, use method: custom_method "
     "with module_path: petsard/synthesizer/DP_LLM_synthesizer.py and "
     "class_name: DP_LLM_synthesizer (see the Differentially Private Synthesizers page)."
 )
-REMOVED_SYNTHESIZER_METHODS = {
+DP_SYNTHESIZER_HINTS = {
     "ADVGAN": (
-        "The initial AdvGAN synthesizer is not in this branch: "
-        "it has moved to the initial-methods branch (tag initial-methods-v1), kept for "
-        "research comparison only, because its synthetic output carries no differential "
-        "privacy guarantee covering the whole flow; "
-        "use method: DPflow_AdvGAN (see the Differentially Private Synthesizers page)."
+        "Use method: DPflow_AdvGAN, the differentially private AdvGAN synthesizer "
+        "(see the Differentially Private Synthesizers page)."
     ),
     # llm-synth, llm-synthesizer, LLM_synth, LLM_synthesizer
-    "LLM": _REMOVED_LLM_HINT,
-    "LLM_SYNTH": _REMOVED_LLM_HINT,
-    "LLM_SYNTHESIZER": _REMOVED_LLM_HINT,
+    "LLM": _DP_LLM_HINT,
+    "LLM_SYNTH": _DP_LLM_HINT,
+    "LLM_SYNTHESIZER": _DP_LLM_HINT,
 }
 
 
@@ -128,11 +122,11 @@ class SynthesizerConfig(BaseConfig):
         except KeyError as e:
             error_msg: str = f"Unsupported synthesizer method: {self.method}"
             libname_match = re.match(r"^[^-]*", self.method)
-            removed_hint = REMOVED_SYNTHESIZER_METHODS.get(
+            dp_hint = DP_SYNTHESIZER_HINTS.get(
                 libname_match.group().upper() if libname_match else ""
             )
-            if removed_hint:
-                error_msg = f"{error_msg}. {removed_hint}"
+            if dp_hint:
+                error_msg = f"{error_msg}. {dp_hint}"
             self._logger.error(error_msg)
             raise UnsupportedMethodError(
                 error_msg,

@@ -45,7 +45,7 @@ PETsARD supports structured tables, semi-structured JSON and unstructured text, 
 To prepare the environment for these features, follow [Extended Features Setup](installation/extended-features).
 
 {{< callout type="info" >}}
-Privacy guarantee limitation: the synthetic output of the AdvGAN synthesizer (`method: AdvGAN`) and the LLM text synthesizer (`class_name: LLM_synthesizer`) does not carry a differential privacy guarantee covering the whole flow, so they have moved to the [initial-methods branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`), kept for research comparison and for reproducing results produced with them. The differentially private synthesizers on the main branch are differentially private over the whole flow, from reading the data to writing the synthetic data; see [Differentially Private Synthesizers](petsard-yaml/synthesizer-yaml/dp-synthesizers).
+The differentially private synthesizers satisfy differential privacy over the whole flow, from reading the data to writing the synthetic data; see [Differentially Private Synthesizers](petsard-yaml/synthesizer-yaml/dp-synthesizers).
 {{< /callout >}}
 
 ## User Guide

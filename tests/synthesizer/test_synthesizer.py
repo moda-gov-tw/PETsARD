@@ -107,42 +107,39 @@ class TestDPflowAdvGANOptionalDependency:
             is DPflowAdvGANSynthesizer
         )
 
-    # 測試方法名稱 AdvGAN 已不受支援，引發 UnsupportedMethodError 並列出可用方法
-    def test_removed_advgan_method_is_unsupported(self):
+    # 測試方法名稱 AdvGAN 不是 PETsARD 的合成方法，引發 UnsupportedMethodError 並列出可用方法
+    def test_advgan_method_is_unsupported(self):
         with pytest.raises(UnsupportedMethodError, match="Unsupported synthesizer method") as exc_info:
             Synthesizer(method="AdvGAN")
         assert "DPflow_AdvGAN" in exc_info.value.context["valid_methods"]
         assert "DPflow_AdvGAN" in exc_info.value.get_suggestion()
-        # 訊息說明初版 AdvGAN 已移至 initial-methods 分支並指向 DPflow_AdvGAN
-        assert (
-            "initial-methods branch (tag initial-methods-v1)" in exc_info.value.message
-        )
+        # 訊息指出以 DPflow_AdvGAN 合成
         assert "method: DPflow_AdvGAN" in exc_info.value.message
+        assert "initial" not in exc_info.value.message.lower()
 
-    # 測試初版 LLM 合成器之方法名稱：說明已移至 initial-methods 分支，並指出以 custom_method 載入 DP_LLM_synthesizer.py
+    # 測試 LLM 合成器之方法名稱：指出以 custom_method 載入 DP_LLM_synthesizer.py
     @pytest.mark.parametrize(
         "method",
         ["llm-synth", "LLM_synthesizer", "llm_synth", "LLM-synthesizer"],
     )
-    def test_removed_llm_method_names_point_to_dp_llm(self, method):
+    def test_llm_method_names_point_to_dp_llm(self, method):
         with pytest.raises(UnsupportedMethodError) as exc_info:
             Synthesizer(method=method)
         message = exc_info.value.message
-        assert "The initial LLM synthesizer is not in this branch" in message
-        assert "initial-methods branch (tag initial-methods-v1)" in message
-        assert "method: custom_method" in message
+        assert "To synthesize text, use method: custom_method" in message
+        assert "initial" not in message.lower()
         assert "module_path: petsard/synthesizer/DP_LLM_synthesizer.py" in message
         assert "class_name: DP_LLM_synthesizer" in message
 
-    # 測試其他不支援的方法名稱不附初版方法說明
-    def test_unknown_method_has_no_removal_hint(self):
+    # 測試其他不支援的方法名稱不附替代方法說明
+    def test_unknown_method_has_no_dp_hint(self):
         with pytest.raises(UnsupportedMethodError) as exc_info:
             Synthesizer(method="no_such_method")
-        assert "initial-methods" not in exc_info.value.message
+        assert "Differentially Private Synthesizers page" not in exc_info.value.message
 
 
-# 測試以 custom_method 指定已移至 initial-methods 分支之初版方法模組時，錯誤訊息指出分支與替代方法
-class TestRemovedInitialModules:
+# 測試以 custom_method 指定 AdvGAN 或 LLM 合成器模組時，錯誤訊息指出差分隱私合成器
+class TestDPSynthesizerModuleHints:
     @staticmethod
     def _load(module_path: str, class_name: str):
         from petsard.synthesizer.custom_synthesizer import CustomSynthesizer
@@ -155,22 +152,20 @@ class TestRemovedInitialModules:
             }
         )
 
-    # 測試初版 LLM 合成器模組：指向 DP_LLM_synthesizer
-    def test_initial_llm_synthesizer_module_points_to_dp_llm(self):
+    # 測試 LLM 合成器模組：指向 DP_LLM_synthesizer
+    def test_llm_synthesizer_module_points_to_dp_llm(self):
         with pytest.raises(UnableToLoadError) as exc_info:
             self._load("petsard/synthesizer/LLM_synthesizer.py", "LLM_synthesizer")
         assert "not found" in exc_info.value.message
-        assert (
-            "initial-methods branch (tag initial-methods-v1)" in exc_info.value.message
-        )
         assert "class_name: DP_LLM_synthesizer" in exc_info.value.message
+        assert "initial" not in exc_info.value.message.lower()
 
-    # 測試初版 AdvGAN 模組(含 Windows 路徑寫法)：指向 DPflow_AdvGAN
+    # 測試 AdvGAN 模組(含 Windows 路徑寫法)：指向 DPflow_AdvGAN
     @pytest.mark.parametrize(
         "module_path",
         ["petsard/synthesizer/DP_AdvGAN.py", r"petsard\synthesizer\AdvGAN.py"],
     )
-    def test_initial_advgan_module_points_to_dpflow_advgan(self, module_path):
+    def test_advgan_module_points_to_dpflow_advgan(self, module_path):
         with pytest.raises(UnableToLoadError) as exc_info:
             self._load(module_path, "AdvGANSynthesizer")
         assert "method: DPflow_AdvGAN" in exc_info.value.message
@@ -197,4 +192,4 @@ class TestRemovedInitialModules:
     def test_other_missing_module_keeps_message(self):
         with pytest.raises(UnableToLoadError) as exc_info:
             self._load("no_such_dir/my_synthesizer.py", "MySynthesizer")
-        assert "initial-methods" not in exc_info.value.message
+        assert "Differentially Private Synthesizers page" not in exc_info.value.message

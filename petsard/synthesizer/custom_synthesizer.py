@@ -9,28 +9,21 @@ from petsard.metadater import Schema
 from petsard.synthesizer.synthesizer_base import BaseSynthesizer
 from petsard.utils import load_external_module
 
-# Module files of the initial methods, which moved to the initial-methods branch, and the
-# replacement named in the error message when such a module_path is not found
-_ADVGAN_HINT = (
-    "The initial AdvGAN synthesizer is not in this branch: "
-    "it has moved to the initial-methods branch (tag initial-methods-v1), kept for "
-    "research comparison only, because its synthetic output carries no differential "
-    "privacy guarantee covering the whole flow; "
-    "use method: DPflow_AdvGAN (see the Differentially Private Synthesizers page)."
+# Module files that are not part of PETsARD but have a differentially private synthesizer to
+# use, and the hint added to the error message when such a module_path is not found
+_DP_ADVGAN_HINT = (
+    "Use method: DPflow_AdvGAN, the differentially private AdvGAN synthesizer "
+    "(see the Differentially Private Synthesizers page)."
 )
-REMOVED_INITIAL_MODULES: dict[str, str] = {
+DP_SYNTHESIZER_MODULE_HINTS: dict[str, str] = {
     "LLM_synthesizer.py": (
-        "The initial LLM synthesizer is not in this branch: "
-        "it has moved to the initial-methods branch (tag initial-methods-v1), kept for "
-        "research comparison only, because its synthetic output carries no differential "
-        "privacy guarantee covering the whole flow; "
-        "use "
+        "To synthesize text, use "
         "module_path: petsard/synthesizer/DP_LLM_synthesizer.py with "
         "class_name: DP_LLM_synthesizer (see the Differentially Private Synthesizers page)."
     ),
-    "AdvGAN.py": _ADVGAN_HINT,
-    "DP_AdvGAN.py": _ADVGAN_HINT,
-    "DP_GAN.py": _ADVGAN_HINT,
+    "AdvGAN.py": _DP_ADVGAN_HINT,
+    "DP_AdvGAN.py": _DP_ADVGAN_HINT,
+    "DP_GAN.py": _DP_ADVGAN_HINT,
 }
 
 
@@ -89,13 +82,13 @@ class CustomSynthesizer(BaseSynthesizer):
             )
         except UnableToLoadError as e:
             # PureWindowsPath splits on both "/" and "\"
-            removed_hint = REMOVED_INITIAL_MODULES.get(
+            dp_hint = DP_SYNTHESIZER_MODULE_HINTS.get(
                 PureWindowsPath(str(self.config["module_path"])).name
             )
-            if removed_hint is None:
+            if dp_hint is None:
                 raise
-            error_msg = f"{e.message}\n{removed_hint}"
-            self._logger.error(removed_hint)
+            error_msg = f"{e.message}\n{dp_hint}"
+            self._logger.error(dp_hint)
             raise UnableToLoadError(
                 error_msg, filepath=self.config["module_path"]
             ) from e

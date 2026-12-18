@@ -4,9 +4,9 @@
 
 This folder contains the hands-on examples of the PETsARD tutorial course: synthesis of structured (CSV) and semi-structured (JSON) data, and three differentially private synthesizers, of which dp-llm-synth synthesizes unstructured text. All example data are public datasets or teaching samples.
 
-> **註記 Note**：AdvGAN合成器與LLM文字合成器之合成輸出不具涵蓋完整流程之差分隱私保證，已移至[`initial-methods`分支](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods)(標籤`initial-methods-v1`)，僅供研究比較及重現以這兩種合成器產生之結果。本資料夾的範例使用差分隱私合成器 `DPflow_Copula`、`DPflow_AdvGAN` 及dp-llm-synth(`DP_LLM_synthesizer`)；課程錄影使用之範例見下方「教學課程錄影對照」。
+> **註記 Note**：本資料夾的差分隱私範例使用 `DPflow_Copula`、`DPflow_AdvGAN` 及dp-llm-synth(`DP_LLM_synthesizer`)；各範例使用的合成方法見「範例清單」及「差分隱私合成方法」。
 >
-> The synthetic output of the AdvGAN synthesizer and the LLM text synthesizer does not carry a differential privacy guarantee covering the whole flow, so these two synthesizers have moved to the [`initial-methods` branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`), kept for research comparison and for reproducing results produced with them. The examples in this folder use the differentially private synthesizers `DPflow_Copula`, `DPflow_AdvGAN` and dp-llm-synth (`DP_LLM_synthesizer`); for the examples of the course recording, see "Course Recording" below.
+> The differentially private examples in this folder use `DPflow_Copula`, `DPflow_AdvGAN` and dp-llm-synth (`DP_LLM_synthesizer`); the method of each script is listed in "Examples" and "Differentially Private Synthesizers".
 
 ## 安裝與執行 Installation and Run (Windows)
 
@@ -55,15 +55,15 @@ The YAML configurations used by each script are in `demo_csv/configs`, `demo_jso
 
 ## 課程單元與檔案對照 Course Map
 
-下表對照「資料保護驗測機制培訓工作坊」教材(含數位課程)的頁碼與本資料夾的檔案。課程影片中的範例資料夾`C:\Users\petsard\Desktop\petsard`對應本資料夾`tutorial`；結構化資料(CSV)與JSON範例的檔案名稱與執行指令與影片相同。數位課程錄影之 `run_json1.py`、`run_llm1.py` 使用AdvGAN合成器與LLM文字合成器，本資料夾之同名範例改以差分隱私合成器執行，錄影範例之所在分支見下方「教學課程錄影對照」。
+下表對照「資料保護驗測機制培訓工作坊」教材(含數位課程)的頁碼與本資料夾的檔案。課程影片中的範例資料夾`C:\Users\petsard\Desktop\petsard`對應本資料夾`tutorial`；結構化資料(CSV)與JSON範例的檔案名稱與執行指令與影片相同。
 
-The table maps the pages of the workshop slides (also used in the online course) to the files in this folder. The course video folder `C:\Users\petsard\Desktop\petsard` corresponds to this `tutorial` folder; the CSV and JSON examples keep the file names and commands of the video. In the recording, `run_json1.py` and `run_llm1.py` run the AdvGAN synthesizer and the LLM text synthesizer; the scripts of the same name in this folder run the differentially private synthesizers, and "Course Recording" below gives the branch of the recorded examples.
+The table maps the pages of the workshop slides (also used in the online course) to the files in this folder. The course video folder `C:\Users\petsard\Desktop\petsard` corresponds to this `tutorial` folder; the CSV and JSON examples keep the file names and commands of the video.
 
 | 課程單元(教材頁碼) Unit (slides) | 內容 Topic | 檔案位置 Files |
 |---|---|---|
 | 單元二(第59至66頁) Unit 2 (59-66) | 安裝Python、虛擬環境與PETsARD Installation | 本說明「安裝與執行」；「PETsARD環境建置操作說明」簡報 |
 | 單元三(第71至108頁) Unit 3 (71-108) | 結構化與JSON資料的YAML設定 YAML for CSV and JSON | `demo_csv/configs`、`demo_csv/schemas`、`demo_json/configs` |
-| 單元四(第109至133頁) Unit 4 (109-133) | 非結構化資料的LLM合成 LLM text synthesis | `demo_dp/configs/dp_llm_bloodpressure.yaml`(dp-llm-synth)；影片中的範例 `demo_llm/llm_synth*.yaml` 見「教學課程錄影對照」 |
+| 單元四(第109至133頁) Unit 4 (109-133) | 非結構化資料的LLM合成 LLM text synthesis | `demo_dp/configs/dp_llm_bloodpressure.yaml`(dp-llm-synth) |
 | 單元六(第161至169頁) Unit 6 (161-169) | 結構化資料合成實作 CSV hands-on | `run_csv1_syn.py`、`run_csv2_bank.py`、`run_csv3_tw_demographic.py`、`run_csv4_adult_income.py`；資料`demo_csv/data`，結果`demo_csv/output` |
 | 單元六(第170至175頁) Unit 6 (170-175) | JSON資料合成實作 JSON hands-on | `run_json1.py`(DP AdvGAN)、`run_json2.py`、`run_json3.py`；資料`demo_json/data`，結果`demo_json/output` |
 | 單元六(第176至181頁) Unit 6 (176-181) | 非結構化資料合成實作 Text hands-on | `run_llm1.py` 或 `run_dp3_llm.py`(dp-llm-synth，需先完成「文字合成之事前準備」)；資料`demo_llm/real_bloodpressure2.csv`，結果`demo_dp/output` |
@@ -110,30 +110,6 @@ python -X utf8 run_dp3_llm.py
 兩個結構化資料範例使用公開的欄位宣告 `demo_dp/configs/adult_income_column_spec.yaml`。`run_dp3_llm.py` 需要先完成上一節「文字合成之事前準備」的套件安裝與LM Studio設定；程式會先確認LM Studio已提供設定檔中的模型，未開啟時直接停止，不讀取資料，也不使用隱私預算。執行時畫面出現的Warning訊息為套件提示，不影響結果。
 
 The two structured-data examples use the public column declaration `demo_dp/configs/adult_income_column_spec.yaml`. `run_dp3_llm.py` needs the packages and the LM Studio setup of the previous section; it first checks that LM Studio serves the configured model and stops without reading the data or spending budget if it does not. Warning messages printed during the runs come from the packages and do not affect the results.
-
-## 教學課程錄影對照 Course Recording
-
-課程錄影使用之AdvGAN合成器與LLM文字合成器範例保存於[`initial-methods`分支](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods)(標籤`initial-methods-v1`)，供對照錄影及研究比較；其合成輸出不具涵蓋完整流程之差分隱私保證，需具差分隱私保證之合成資料請改用本資料夾之差分隱私合成器範例。本資料夾之同名範例執行指令與錄影相同，改以差分隱私合成器執行(對應如下表)；錄影中的其他範例(`run_csv1_syn.py` 至 `run_csv4_adult_income.py`、`run_json2.py`、`run_json3.py`)不變。
-
-The examples of the AdvGAN synthesizer and the LLM text synthesizer used in the course recording are kept in the [`initial-methods` branch](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods) (tag `initial-methods-v1`) for reference and research comparison. Their synthetic output does not carry a differential privacy guarantee covering the whole flow; for synthetic data that needs such a guarantee, use the differentially private synthesizer examples in this folder. The scripts of the same name in this folder keep the commands of the recording and run the differentially private synthesizers (see the table); the other examples in the recording (`run_csv1_syn.py` to `run_csv4_adult_income.py`, `run_json2.py` and `run_json3.py`) are unchanged.
-
-| 課程錄影中的範例 Example in the recording | 本資料夾對應檔案(差分隱私合成器) Corresponding files in this folder (differentially private synthesizers) |
-|---|---|
-| `run_json1.py`：AdvGAN合成器合成JSON資料(`demo_json/configs/test_json_advgan.yaml`) AdvGAN synthesizer on JSON data | `run_json1.py`：DP AdvGAN合成JSON資料 DP AdvGAN on JSON data(`demo_json/configs/dp_advgan_json.yaml`) |
-| `run_llm1.py`：LLM文字合成器合成文字(`demo_llm/llm_synth*.yaml`) LLM text synthesizer on text | `run_llm1.py`：dp-llm-synth合成文字 dp-llm-synth on text(與 `run_dp3_llm.py` 相同 same as `run_dp3_llm.py`，`demo_dp/configs/dp_llm_bloodpressure.yaml`) |
-| `demo_json/configs/default-synthesis.yaml`：AdvGAN合成器合成 `adult-income.json` AdvGAN synthesizer on `adult-income.json` | `run_json1.py`(DP AdvGAN)；`run_json2.py`(預設合成器 default synthesizer，`demo_json/configs/adult-income-json.yaml`) |
-
-取得課程錄影使用之範例：於分支頁面點選「Code」再選「Download ZIP」下載(解壓縮後之資料夾為 `PETsARD-initial-methods`)，或執行下列指令。
-
-Getting the recorded examples: on the branch page choose "Code" and then "Download ZIP" (the unzipped folder is `PETsARD-initial-methods`), or run the command below.
-
-```bat
-git clone -b initial-methods https://github.com/moda-gov-tw/PETsARD.git PETsARD-initial-methods
-```
-
-文字範例的額外套件改以套件群組 `llm` 安裝：`pip install ".[all,llm]"`(見「文字合成之事前準備」)。
-
-The extra packages of the text example are now installed with the `llm` extra: `pip install ".[all,llm]"` (see "Preparing the Text Example").
 
 ## 再次使用 Next Time
 

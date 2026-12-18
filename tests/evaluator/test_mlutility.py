@@ -1,4 +1,4 @@
-"""Test module for MLUtility V2 - 測試新版本的擴展功能."""
+"""Test module for MLUtility - 測試機器學習效用評測功能."""
 
 import unittest
 from unittest.mock import patch
@@ -246,8 +246,8 @@ class TestMLUtilityConfig(unittest.TestCase):
         self.assertIn("incompatible", str(context.exception))
 
 
-class TestMLUtilityV2(unittest.TestCase):
-    """測試 MLUtility V2 主要功能."""
+class TestMLUtilityMain(unittest.TestCase):
+    """測試 MLUtility 主要功能."""
 
     def setUp(self):
         """設置測試環境."""
@@ -665,7 +665,7 @@ class TestMLUtilityV2(unittest.TestCase):
 
 
 class TestMLUtilityIntegration(unittest.TestCase):
-    """MLUtility V2 整合測試."""
+    """MLUtility 整合測試."""
 
     def test_end_to_end_workflow(self):
         """端到端工作流程測試."""

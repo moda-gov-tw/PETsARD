@@ -5,6 +5,11 @@ weight: 658
 prev: docs/petsard-yaml/synthesizer-yaml/sdv-methods
 next: docs/petsard-yaml/synthesizer-yaml
 math: true
+aliases:
+  - /zh-tw/docs/getting-started/json-advgan-synthesis/
+  - /zh-tw/docs/getting-started/llm-text-synthesis/
+  - /zh-tw/docs/petsard-yaml/synthesizer-yaml/advgan/
+  - /zh-tw/docs/petsard-yaml/synthesizer-yaml/llm-synthesizer/
 ---
 
 PETsARD提供三種差分隱私合成器，從讀入資料到輸出合成資料的整個流程都滿足 $(\varepsilon, \delta)$ 差分隱私，每次執行都會產生隱私報告：
@@ -17,10 +22,6 @@ PETsARD提供三種差分隱私合成器，從讀入資料到輸出合成資料�
 
 {{< callout type="info" >}}
 `DPflow_AdvGAN`需要`advgan`擴充套件(opacus、dp-accounting)；DP LLM文字合成器需要`llm`擴充套件，並在本機以LM Studio等OpenAI相容伺服器提供模型。安裝方式請見[擴充功能安裝](../../../installation/extended-features)。
-{{< /callout >}}
-
-{{< callout type="info" >}}
-隱私保證限制：AdvGAN合成器(`method: AdvGAN`)與LLM文字合成器(`class_name: LLM_synthesizer`)之合成輸出不具涵蓋完整流程之差分隱私保證，已移至[initial-methods分支](https://github.com/moda-gov-tw/PETsARD/tree/initial-methods)(標籤`initial-methods-v1`)，僅供研究比較；需差分隱私保證時，請使用本頁之三種差分隱私合成器。
 {{< /callout >}}
 
 ## 使用前須知

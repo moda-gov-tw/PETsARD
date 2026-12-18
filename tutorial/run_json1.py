@@ -1,8 +1,5 @@
 # run_json1.py -- JSON demo 1 of 3: DP AdvGAN (DPflow_AdvGAN) on JSON records, with JSON output
 # JSON 範例 1/3：以DP AdvGAN(DPflow_AdvGAN)合成JSON資料，合成資料與評估報告以JSON格式輸出
-#
-# The course recording ran this script with the AdvGAN synthesizer; that example is kept in the
-# initial-methods branch (tag initial-methods-v1). 課程錄影中本程式使用AdvGAN合成器，該範例保留於 initial-methods 分支。
 import json
 
 from petsard import Executor

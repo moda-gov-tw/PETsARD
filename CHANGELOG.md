@@ -4,16 +4,6 @@
 
 ## Unreleased
 
-### Breaking Changes
-
-- **synthesizer**: Move the AdvGAN synthesizer (`method: AdvGAN`) and the LLM
-  text synthesizer (`custom_method` with class `LLM_synthesizer`) to the `initial-methods` branch
-  (tag `initial-methods-v1`), kept for research comparison and for reproducing results produced
-  with them; their synthetic output does not carry a differential privacy guarantee covering the
-  whole flow. Use `method: DPflow_AdvGAN` and the DP LLM text synthesizer (`DP_LLM_synthesizer`,
-  dp-llm-synth). A configuration that still names them stops with an error that names the branch
-  and the replacement.
-
 ### Bug Fixes
 
 - **deps**: Upgrade opentelemetry-api to 1.45.2 and tornado to 6.6.1 (Python 3.11); assess
@@ -21,29 +11,23 @@
 
 - **synthesizer**: The DP LLM text synthesizer checks every `lmstudio` server and model
   (`check_server`, default `true`) before anything is computed from the data, and stops with an
-  error instead of returning an empty table when no valid row is generated
+  error when no valid row is generated
 
-- **utils**: A `custom_method` module that is not found now raises `UnableToLoadError` (with the
-  replacement hint for a module moved to the `initial-methods` branch) also when the tests run through a console-script
+- **utils**: A `custom_method` module that is not found now raises `UnableToLoadError` also when
+  the tests run through a console-script
   launcher such as `pytest.exe` or when an unrelated `.py` file is on `sys.path`: a non-directory
   `sys.path` entry is a candidate only when it is a `.py` file with the file name of `module_path`
 
 - **synthesizer**: `DPflow_AdvGAN` without `sample_num_rows` generates as many rows as the
-  training data, as `DPflow_Copula` does, and decides the row count before any budget is spent;
-  through the Synthesizer front end or Executor it used to train, write the privacy report and then
-  fail at sampling, and direct use of `DPflowAdvGANSynthesizer` generated 100 rows
+  training data, as `DPflow_Copula` does, and decides the row count before any budget is spent
 
 - **synthesizer**: `DPflow_Copula` rejects a negative `sample_num_rows` with `ConfigError` when it
-  is created and before any budget is spent, with the same rule as `DPflow_AdvGAN`; it used to
-  release the marginals and the copula and write the privacy report before failing at sampling
-  (direct use), or to generate as many rows as the training data (through the Synthesizer front end
-  or Executor)
+  is created and before any budget is spent, with the same rule as `DPflow_AdvGAN`
 
-- **synthesizer**: A `method:` set to a name of the LLM text synthesizer (`llm-synth`, the
-  experiment name of its examples, or `LLM_synthesizer`, its class) now gets an error that names the
-  DP LLM synthesizer (`custom_method` with `DP_LLM_synthesizer.py`); these names were never valid
-  methods and used to get the plain unsupported-method error. The DP LLM synthesizer no longer
-  leaves an empty `log_folder` behind when its server check fails
+- **synthesizer**: A text-synthesis `method:` name that is not a synthesizer method (for example
+  `llm-synth`) gets an error that names the DP LLM synthesizer (`custom_method` with
+  `DP_LLM_synthesizer.py`); the DP LLM synthesizer leaves no empty `log_folder` behind when its
+  server check fails
 
 - **evaluator**: Anonymeter SinglingOut maps column names that pandas queries cannot use (for
   example `marital-status`) to query-safe names before the evaluation and writes the original names
@@ -66,16 +50,9 @@
 
 ### Documentation
 
-- Move the guides, demo configurations, notebooks and tutorial examples of the AdvGAN synthesizer and
-  the LLM text synthesizer to the `initial-methods` branch. `tutorial/README.md` and the
-  documentation site note the branch and the privacy limits of these two synthesizers, and their
-  former pages on the documentation site now explain the move and point to the differentially
-  private synthesizers
-
 - `tutorial/run_json1.py` runs DP AdvGAN (`DPflow_AdvGAN`) on JSON records with JSON
-  output, and `tutorial/run_llm1.py` runs dp-llm-synth (the same script as `run_dp3_llm.py`), so
-  the commands of the course recording stay the same; `tutorial/README.md` maps the course units
-  and the examples of the recording to these files
+  output, and `tutorial/run_llm1.py` runs dp-llm-synth (the same script as `run_dp3_llm.py`);
+  `tutorial/README.md` maps the course units to these files
 
 - Define the working directory in the documentation site (Getting Started, Extended Features Setup,
   the missing-data tutorial and the Glossary)
@@ -85,7 +62,7 @@
 
 - Run the tests with `python -m pytest` from the installation from source, and set `PYTHONUTF8=1`
   on Windows so that YAML and schema files with non-ASCII text load as UTF-8 (`README.md`); the DP
-  synthesizer pages state the new `DPflow_AdvGAN` default for `sample_num_rows` and that it is a
+  synthesizer pages state the `DPflow_AdvGAN` default for `sample_num_rows` and that it is a
   positive integer
 
 

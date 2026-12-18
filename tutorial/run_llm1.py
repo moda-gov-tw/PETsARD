@@ -1,8 +1,6 @@
-# run_llm1.py -- text example of the course recording, run with dp-llm-synth (DP_LLM_synthesizer)
-# 課程錄影之文字合成範例：改以 dp-llm-synth(DP_LLM_synthesizer)執行，內容與 run_dp3_llm.py 相同
+# run_llm1.py -- text example: dp-llm-synth (DP_LLM_synthesizer), the same as run_dp3_llm.py
+# 文字合成範例：以 dp-llm-synth(DP_LLM_synthesizer)執行，內容與 run_dp3_llm.py 相同
 #
-# The course recording ran this script with the LLM text synthesizer; that example is kept in the
-# initial-methods branch (tag initial-methods-v1). 課程錄影中本程式使用LLM文字合成器，該範例保留於 initial-methods 分支。
 # Needs LM Studio serving openai/gpt-oss-20b on this computer / 需先在本機以 LM Studio 載入 openai/gpt-oss-20b 並開啟 Server
 import runpy
 
