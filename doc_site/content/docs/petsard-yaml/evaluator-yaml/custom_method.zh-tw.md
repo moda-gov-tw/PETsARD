@@ -63,7 +63,7 @@ class YourEvaluator:
 | 參數 | 類型 | 必要性 | 說明 |
 |-----|------|--------|------|
 | **method** | `string` | 必要 | 固定值：`custom_method` |
-| **module_path** | `string` | 必要 | Python 檔案路徑（相對於工作目錄） |
+| **module_path** | `string` | 必要 | Python 檔案路徑（相對於專案根目錄） |
 | **class_name** | `string` | 必要 | 類別名稱（必須存在於指定檔案中） |
 | **其他參數** | `any` | 選用 | 傳遞給評測器 `__init__` 的自訂參數 |
 
@@ -104,8 +104,8 @@ class YourEvaluator:
 
 {{< callout type="warning" >}}
 **路徑設定重要提示**
-- 如果 Python 檔案位於工作目錄：使用檔名即可（如 `custom-evaluation.py`）
-- 如果 Python 檔案位於其他資料夾：使用相對於工作目錄的路徑（如 `petsard-yaml/evaluator-yaml/custom-evaluation.py`）
+- 如果 Python 檔案與 YAML 檔案在同目錄：使用檔名即可（如 `custom-evaluation.py`）
+- 如果從其他目錄執行：使用相對路徑（如 `petsard-yaml/evaluator-yaml/custom-evaluation.py`）
 - 路徑是相對於執行 PETsARD 的工作目錄
 {{< /callout >}}
 

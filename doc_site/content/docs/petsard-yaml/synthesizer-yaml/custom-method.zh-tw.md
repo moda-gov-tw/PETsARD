@@ -56,5 +56,5 @@ class YourSynthesizer:
 這種方法保留了每個欄位的分布，同時移除欄位間的關聯性 - 適用於簡單的匿名化或作為基準方法。
 
 {{< callout type="info" >}}
-Python 檔案請放在工作目錄（執行 Python 指令或 notebook 時所在的資料夾），或於 `module_path` 填寫相對於工作目錄的路徑。
+Python 檔案應放在與您的 notebook 或 YAML 檔案相同的目錄中。
 {{< /callout >}}

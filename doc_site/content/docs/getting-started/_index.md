@@ -53,17 +53,17 @@ The following scenarios guide you in choosing the right YAML configuration:
   - When you have pre-synthesized data
   - For evaluating existing privacy-enhanced solutions
 
-The following scenarios use the extended features. Prepare the environment with [Extended Features Setup](../installation/extended-features) first:
+The following scenarios use the extended features of this edition. Prepare the environment with [Extended Features Setup](../installation/extended-features) first:
 
 4. **[Semi-structured Data: JSON Input and Output](../petsard-yaml/loader-yaml/json-format)**
 
   - When your data is stored as JSON records
-  - Reads JSON records with the Loader and outputs the synthetic data and reports as JSON with the Reporter
+  - Reads JSON records with the Loader, synthesizes data with a synthesizer such as [DP Copula or DP AdvGAN](../petsard-yaml/synthesizer-yaml/dp-synthesizers), and outputs the synthetic data and reports as JSON with the Reporter
 
-5. **[Differential Privacy: Differentially Private Synthesizers for Tables and Text](../petsard-yaml/synthesizer-yaml/dp-synthesizers)**
+5. **[Unstructured Data: Text Synthesis and Text Evaluation](../petsard-yaml/synthesizer-yaml/dp-synthesizers)**
 
-  - When the synthetic data needs a differential privacy guarantee that covers the whole flow
-  - Synthesizes tables with DP Copula or DP AdvGAN, and free text with the DP LLM text synthesizer on a local model; the synthetic text is evaluated with [Text Data Evaluation](../petsard-yaml/evaluator-yaml/text-evaluation)
+  - When your data contains free-text (natural language) columns
+  - Synthesizes free text with the DP LLM text synthesizer on a local model; the synthetic text is evaluated with [Text Data Evaluation](../petsard-yaml/evaluator-yaml/text-evaluation)
 
 6. **[Missing Data: Missing-Data Compensation with Median, KNN and MICE](missing-compensation)**
 

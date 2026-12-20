@@ -109,9 +109,9 @@ services:
 pip install petsard
 ```
 
-The PyPI package does not include the differentially private synthesizers (`DPflow_Copula`, `DPflow_AdvGAN`, `DP_LLM_synthesizer`). To use them, or to run the tests, install from the source root (the folder that contains `pyproject.toml`); see [Extended Features Setup](https://moda-gov-tw.github.io/PETsARD/docs/installation/extended-features/) and [tutorial/README.md](tutorial/README.md).
+The PyPI package does not include the differentially private synthesizers of this version. To use them, or to run the tests of this version, install from the source root (the folder that contains `pyproject.toml`); see [Extended Features Setup](https://moda-gov-tw.github.io/PETsARD/docs/installation/extended-features/) and [tutorial/README.md](tutorial/README.md).
 
-PyPI套件不含差分隱私合成器(`DPflow_Copula`、`DPflow_AdvGAN`、`DP_LLM_synthesizer`)。使用這些合成器或執行測試時，請於原始碼根目錄(含`pyproject.toml`之資料夾)安裝，見[擴充功能安裝](https://moda-gov-tw.github.io/PETsARD/zh-tw/docs/installation/extended-features/)及[tutorial/README.md](tutorial/README.md)。
+PyPI套件不含本版本之差分隱私合成器。使用這些合成器或執行本版本之測試時，請於原始碼根目錄(含`pyproject.toml`之資料夾)安裝，見[擴充功能安裝](https://moda-gov-tw.github.io/PETsARD/zh-tw/docs/installation/extended-features/)及[tutorial/README.md](tutorial/README.md)。
 
 ```bash
 # Install from the source root 自原始碼根目錄安裝

@@ -6,9 +6,9 @@ prev: docs/installation/dl-support-check
 next: docs/installation
 ---
 
-For environments that use the **extended features**.
+For environments that use the **extended features** added in this edition.
 
-PETsARD has four extended features: semi-structured JSON input and output, a text evaluator for synthetic free text, a missing-data compensation module offering Median, KNN and MICE, and synthesizers that are differentially private over the whole flow (DP Copula, DP AdvGAN and the DP LLM text synthesizer). This page explains how to install PETsARD from the source code in editable mode, add the packages these features use, set up LM Studio for local large language model (LLM) inference, choose suitable hardware, and verify the installation.
+This edition adds four features to PETsARD: semi-structured JSON input and output, a text evaluator for synthetic free text, a missing-data compensation module offering Median, KNN and MICE, and synthesizers that are differentially private over the whole flow (DP Copula, DP AdvGAN and the DP LLM text synthesizer). This page explains how to install PETsARD from the source code in editable mode, add the packages these features use, set up LM Studio for local large language model (LLM) inference, choose suitable hardware, and verify the installation.
 
 ## Feature Requirements
 
@@ -27,7 +27,7 @@ PETsARD has four extended features: semi-structured JSON input and output, a tex
 
 ## Step 1: Prepare Python
 
-PETsARD supports Python 3.10 and 3.11 (`requires-python = ">=3.10,<3.12"` in `pyproject.toml`). Python 3.11.5 or later, for example 3.11.9, is recommended: on Python 3.10 and 3.11.0 to 3.11.4, a few dependencies (soupsieve, and on Python 3.10 also tornado and filelock) resolve to older releases with known vulnerabilities, because their fixed releases need a newer Python; these are assessed in `.trivyignore.yaml` of the source root. `py -3.11 --version` and `python3.11 --version` print the full version number.
+This edition supports Python 3.10 and 3.11 (`requires-python = ">=3.10,<3.12"` in `pyproject.toml`). Python 3.11.5 or later, for example 3.11.9, is recommended: on Python 3.10 and 3.11.0 to 3.11.4, a few dependencies (soupsieve, and on Python 3.10 also tornado and filelock) resolve to older releases with known vulnerabilities, because their fixed releases need a newer Python; these are assessed in `.trivyignore.yaml` of the source root. `py -3.11 --version` and `python3.11 --version` print the full version number.
 
 ```bash
 # Windows: list the installed Python versions and confirm that 3.11 runs
@@ -125,7 +125,7 @@ The DP LLM text synthesizer sends its prompts to the OpenAI-compatible API serve
 ### Install LM Studio and Download a Model
 
 1. Download and install LM Studio from [https://lmstudio.ai](https://lmstudio.ai).
-2. On the **Discover** page, search for and download the model to use. The example configurations use the following model:
+2. On the **Discover** page, search for and download the model to use. The example configurations of this edition use the following model:
 
 | Model | Characteristics |
 |---|---|

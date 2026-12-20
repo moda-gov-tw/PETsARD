@@ -468,7 +468,7 @@ reporter.report(processed)
 
 - **Must call create() first**: Calling `report()` directly without first calling `create()` will result in errors or invalid output
 - **File overwrite**: Files with the same name will be overwritten; use with caution
-- **Working directory**: Files are saved in the working directory, the folder the command line is in when you run the command
+- **Current directory**: Files are saved in the current working directory, not the project root
 - **CSV format**: All reports are saved in CSV format
 - **Encoding**: UTF-8 encoding is used by default
 - **None handling**: When processed_data is None or contains warnings, no file is generated

@@ -10,7 +10,7 @@ Loader可直接讀取半結構化JSON資料。`filepath`副檔名為`.json`時�
 
 ## 使用範例
 
-範例使用基準資料集`customer-churn`(檔案`customer_churn.json`)，執行時自動下載至工作目錄下之`benchmark/`。讀取自有資料時，將`filepath`設為`.json`檔案之路徑。
+範例使用基準資料集`customer-churn`(檔案`customer_churn.json`)，執行時自動下載至執行目錄下之`benchmark/`。讀取自有資料時，將`filepath`設為`.json`檔案之路徑。
 
 ### 基本載入
 
@@ -158,7 +158,7 @@ pd.read_csv("data.csv").to_json(
 
 ## 搭配Schema使用
 
-Schema用於JSON檔的方式與CSV檔相同，可固定各欄位的型別、標示類別欄位並設定數值精度。以下Schema描述客戶流失資料，儲存為工作目錄下之`customer_churn_schema.yaml`即可搭配上方的表詮釋資料範例使用：
+Schema用於JSON檔的方式與CSV檔相同，可固定各欄位的型別、標示類別欄位並設定數值精度。以下Schema描述客戶流失資料，儲存為執行目錄下之`customer_churn_schema.yaml`即可搭配上方的表詮釋資料範例使用：
 
 ```yaml
 id: customer-churn

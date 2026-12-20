@@ -24,9 +24,9 @@ PETsARD adopts a modular design with YAML-based configuration for data processin
 
 The system provides CLI interface and default configuration templates, supporting batch processing and detailed logging. Even users with basic data knowledge can quickly get started and effectively apply privacy-enhancing technologies.
 
-## Extended Features
+## What's New in This Edition
 
-PETsARD supports structured tables, semi-structured JSON and unstructured text, and provides missing-data compensation and synthesizers that are differentially private over the whole flow. Each extended feature is enabled explicitly in YAML.
+This edition extends PETsARD from structured tables to semi-structured and unstructured data, adds missing-data compensation to preprocessing, and adds synthesizers that are differentially private over the whole flow. Existing configurations run unchanged, and each new feature is enabled explicitly in YAML.
 
 {{< cards >}}
 {{< card link="petsard-yaml/loader-yaml/json-format" title="JSON Input and Output" icon="code" subtitle="Load JSON records with the Loader, and save the synthetic data and evaluation reports as JSON with the Reporter." >}}

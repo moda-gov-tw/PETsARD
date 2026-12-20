@@ -97,7 +97,7 @@ Both files have the same columns:
 
 ## Step 2: Write the YAML
 
-Save the following configuration as `missing-compensation.yaml` in the working directory:
+Save the following configuration as `missing-compensation.yaml`:
 
 ```yaml
 Loader:
@@ -155,7 +155,7 @@ Reporter:
 
 ## Step 3: Run
 
-Save the following script as `run_compensation.py` in the working directory:
+Save the following script as `run_compensation.py`:
 
 ```python
 from petsard import Executor
@@ -180,7 +180,7 @@ python run_compensation.py
 
 The Reporter writes `petsard_Loader[local_members]_Preprocessor[compensation].csv`. It has the same 120 rows and 8 columns as `local_members.csv`, and its 30 missing feature cells are filled. With the Median method, each filled cell holds the median of its feature in the reference data: `annual_income` 636.85, `monthly_spend` 3.48 and `store_visits` 7.0.
 
-Save the following script as `check_compensation.py` in the working directory and run `python check_compensation.py` to confirm that every missing cell is filled and every observed value is unchanged:
+The following check confirms that every missing cell is filled and every observed value is unchanged:
 
 ```python
 import pandas as pd
@@ -296,7 +296,7 @@ Every run writes the file name of Step 4. To keep the results of several methods
 
 ## Step 6: Synthesize the Compensated Data
 
-The compensated file is a regular CSV file, so it serves as the input of any PETsARD workflow. Save the following configuration as `synthesis.yaml` in the working directory:
+The compensated file is a regular CSV file, so it serves as the input of any PETsARD workflow. Save the following configuration as `synthesis.yaml`:
 
 ```yaml
 Loader:
@@ -321,9 +321,7 @@ Reporter:
     source: 'Postprocessor'
 ```
 
-`filepath` is the compensated file of Step 4. If you gave the Preprocessor another experiment name in Step 5, change it to the matching file name, for example `petsard_Loader[local_members]_Preprocessor[compensation_knn].csv`.
-
-Save the following script as `run_synthesis.py` in the working directory and run `python run_synthesis.py`:
+Run it with the same three lines of Python:
 
 ```python
 from petsard import Executor

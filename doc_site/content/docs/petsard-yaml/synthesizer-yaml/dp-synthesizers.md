@@ -87,7 +87,7 @@ Reporter:
     output: dp_copula_adult-income
 ```
 
-Full example: `demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml` (run with the source root as the working directory).
+Full example: `demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml` (run from the repository root).
 
 | Parameter | Meaning |
 |---|---|
@@ -210,4 +210,4 @@ Every run writes a privacy report (the tabular synthesizers to the path in `priv
 - Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., & Zhang, L. (2016). Deep Learning with Differential Privacy. Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security (CCS). https://doi.org/10.1145/2976749.2978318
 - Yousefpour, A., et al. (2021). Opacus: User-Friendly Differential Privacy Library in PyTorch. arXiv:2109.12298. https://arxiv.org/abs/2109.12298
 - Xie, C., et al. (2024). Differentially Private Synthetic Data via Foundation Model APIs 2: Text. Proceedings of the 41st International Conference on Machine Learning (ICML 2024). https://arxiv.org/abs/2403.01749
-- The DP LLM text synthesizer adapts the Private Evolution workflow of Aug-PE (https://github.com/AI-secure/aug-pe, Apache License 2.0); the adapted files and the modifications are listed in `petsard/synthesizer/DP_LLM_synth/NOTICE`.
+- The DP LLM text synthesizer adapts the Private Evolution workflow of Aug-PE (https://github.com/AI-secure/aug-pe, Apache License 2.0); the adapted files and the modifications of this edition are listed in `petsard/synthesizer/DP_LLM_synth/NOTICE`.

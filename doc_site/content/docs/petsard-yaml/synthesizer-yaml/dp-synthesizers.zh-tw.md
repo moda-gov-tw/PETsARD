@@ -87,7 +87,7 @@ Reporter:
     output: dp_copula_adult-income
 ```
 
-完整範例：`demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml`(以原始碼根目錄為工作目錄執行)。
+完整範例：`demo/petsard-yaml/synthesizer-yaml/DPflow_Copula_adult-income.yaml`(於專案根目錄執行)。
 
 | 參數 | 說明 |
 |---|---|
@@ -210,4 +210,4 @@ Synthesizer:
 - Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., & Zhang, L. (2016). Deep Learning with Differential Privacy. Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security (CCS). https://doi.org/10.1145/2976749.2978318
 - Yousefpour, A., et al. (2021). Opacus: User-Friendly Differential Privacy Library in PyTorch. arXiv:2109.12298. https://arxiv.org/abs/2109.12298
 - Xie, C., et al. (2024). Differentially Private Synthetic Data via Foundation Model APIs 2: Text. Proceedings of the 41st International Conference on Machine Learning (ICML 2024). https://arxiv.org/abs/2403.01749
-- DP LLM文字合成器之Private Evolution流程改寫自Aug-PE(https://github.com/AI-secure/aug-pe，Apache License 2.0)；改寫之檔案及修改內容列於`petsard/synthesizer/DP_LLM_synth/NOTICE`。
+- DP LLM文字合成器之Private Evolution流程改寫自Aug-PE(https://github.com/AI-secure/aug-pe，Apache License 2.0)；改寫之檔案及本版之修改內容列於`petsard/synthesizer/DP_LLM_synth/NOTICE`。

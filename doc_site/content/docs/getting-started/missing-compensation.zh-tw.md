@@ -13,7 +13,7 @@ next: docs/getting-started
 {{< callout type="info" >}}
 請先依[擴充功能安裝]({{< ref "/docs/installation/extended-features" >}})完成環境設定，並於已啟動的虛擬環境中執行本頁指令。
 
-**工作目錄**：本教學的所有檔案皆放在同一個資料夾，即執行指令時命令列所在的資料夾。本教學以新建的`petsard-tutorial`資料夾作為工作目錄，各步驟儲存的程式與設定檔，以及執行後產生的資料與結果檔，皆位於此資料夾。
+**工作目錄**：本教學的所有檔案皆放在同一個資料夾，即**執行指令時命令列所在的資料夾**。本教學以新建的`petsard-tutorial`資料夾作為工作目錄，各步驟儲存的程式與設定檔，以及執行後產生的資料與結果檔，皆位於此資料夾。
 {{< /callout >}}
 
 ## 運作方式
@@ -97,7 +97,7 @@ python make_members.py
 
 ## 步驟2：撰寫YAML
 
-將下列設定儲存為工作目錄中的`missing-compensation.yaml`：
+將下列設定儲存為`missing-compensation.yaml`：
 
 ```yaml
 Loader:
@@ -155,7 +155,7 @@ Reporter:
 
 ## 步驟3：執行
 
-將下列程式儲存為工作目錄中的`run_compensation.py`：
+將下列程式儲存為`run_compensation.py`：
 
 ```python
 from petsard import Executor
@@ -180,7 +180,7 @@ python run_compensation.py
 
 Reporter輸出`petsard_Loader[local_members]_Preprocessor[compensation].csv`，與`local_members.csv`同為120筆、8個欄位，30個特徵缺失格皆已補值。使用Median方法時，每個補值為該特徵於參考資料的中位數：`annual_income`為636.85，`monthly_spend`為3.48，`store_visits`為7.0。
 
-將下列程式儲存為工作目錄中的`check_compensation.py`，並執行`python check_compensation.py`，確認所有缺失格皆已補值，且所有觀測值維持原值：
+下列程式確認所有缺失格皆已補值，且所有觀測值維持原值：
 
 ```python
 import pandas as pd
@@ -296,7 +296,7 @@ print(local[observed].equals(result[observed]))              # True
 
 ## 步驟6：合成補償後資料
 
-補償後檔案為一般CSV檔案，可作為任何PETsARD流程輸入。將下列設定儲存為工作目錄中的`synthesis.yaml`：
+補償後檔案為一般CSV檔案，可作為任何PETsARD流程輸入。將下列設定儲存為`synthesis.yaml`：
 
 ```yaml
 Loader:
@@ -321,9 +321,7 @@ Reporter:
     source: 'Postprocessor'
 ```
 
-`filepath`為步驟4的補償後檔案。如於步驟5設定不同的Preprocessor實驗名稱，請改為對應的檔名，例如`petsard_Loader[local_members]_Preprocessor[compensation_knn].csv`。
-
-將下列程式儲存為工作目錄中的`run_synthesis.py`，並執行`python run_synthesis.py`：
+以相同的三行Python程式執行：
 
 ```python
 from petsard import Executor

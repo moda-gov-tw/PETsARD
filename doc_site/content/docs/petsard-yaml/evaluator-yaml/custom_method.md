@@ -89,7 +89,7 @@ Defines the result granularities returned by the evaluator:
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | **method** | `string` | Required | Fixed value: `custom_method` |
-| **module_path** | `string` | Required | Python file path (relative to the working directory) |
+| **module_path** | `string` | Required | Python file path (relative to project root) |
 | **class_name** | `string` | Required | Class name (must exist in specified file) |
 | **Other parameters** | `any` | Optional | Custom parameters passed to evaluator's `__init__` |
 
@@ -104,8 +104,8 @@ Defines the result granularities returned by the evaluator:
 
 {{< callout type="warning" >}}
 **Important Path Configuration Notes**
-- If the Python file is in the working directory: use the filename only (e.g., `custom-evaluation.py`)
-- If the Python file is in another folder: use its path relative to the working directory (e.g., `petsard-yaml/evaluator-yaml/custom-evaluation.py`)
+- If Python file is in the same directory as YAML file: use filename only (e.g., `custom-evaluation.py`)
+- If executing from another directory: use relative path (e.g., `petsard-yaml/evaluator-yaml/custom-evaluation.py`)
 - Path is relative to the working directory where PETsARD is executed
 {{< /callout >}}
 
